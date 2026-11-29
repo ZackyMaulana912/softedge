@@ -76,7 +76,7 @@ struct SettingsView: View {
                             Text(shortcut.title)
                         }
                         .accessibilityElement(children: .ignore)
-                        .accessibilityLabel("\(shortcut.spokenKeys): \(shortcut.title)")
+                        .accessibilityLabel(Text(verbatim: "\(shortcut.spokenKeys): \(shortcut.title)"))
                         .accessibilityAddTraits(.isStaticText)
                     }
                 }

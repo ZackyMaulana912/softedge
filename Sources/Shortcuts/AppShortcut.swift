@@ -1,4 +1,5 @@
 import Carbon.HIToolbox
+import Foundation
 
 /// System wide shortcuts. All use Control + Option + Command, a combination
 /// few other apps claim.
@@ -40,10 +41,10 @@ enum AppShortcut: UInt32, CaseIterable {
 
     var title: String {
         switch self {
-        case .toggle: return "nyalakan atau matikan sudut"
-        case .settings: return "buka atau tutup pengaturan"
-        case .radiusUp: return "perbesar radius"
-        case .radiusDown: return "perkecil radius"
+        case .toggle: return String(localized: "turn the corners on or off")
+        case .settings: return String(localized: "open or close the settings")
+        case .radiusUp: return String(localized: "make the radius bigger")
+        case .radiusDown: return String(localized: "make the radius smaller")
         }
     }
 }

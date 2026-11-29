@@ -1,16 +1,6 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
-    "%@: %@" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "%1$@: %2$@"
-          }
-        }
-      }
-    },
     "%lld points" : {
       "localizations" : {
         "id" : {
@@ -311,16 +301,6 @@
         }
       }
     },
-    "macOS needs your approval in System Settings > General > Login Items." : {
-      "localizations" : {
-        "id" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "macOS meminta persetujuanmu di System Settings > General > Login Items."
-          }
-        }
-      }
-    },
     "Medium" : {
       "localizations" : {
         "id" : {
@@ -371,22 +351,22 @@
         }
       }
     },
-    "Open at login" : {
-      "localizations" : {
-        "id" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Buka otomatis saat login"
-          }
-        }
-      }
-    },
     "Open Login Items Settings" : {
       "localizations" : {
         "id" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Buka Pengaturan Login Items"
+          }
+        }
+      }
+    },
+    "Open at login" : {
+      "localizations" : {
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Buka otomatis saat login"
           }
         }
       }
@@ -541,6 +521,16 @@
         }
       }
     },
+    "Rounded Corners, %@" : {
+      "localizations" : {
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sudut Melengkung, %@"
+          }
+        }
+      }
+    },
     "Rounded corners off" : {
       "localizations" : {
         "id" : {
@@ -567,16 +557,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Sudut melengkung dijeda sampai %@"
-          }
-        }
-      }
-    },
-    "Rounded Corners, %@" : {
-      "localizations" : {
-        "id" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Sudut Melengkung, %@"
           }
         }
       }
@@ -691,6 +671,16 @@
         }
       }
     },
+    "The MacBook screen is not detected, for example because the lid is closed. The corners come back once the screen is on." : {
+      "localizations" : {
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Layar MacBook tidak terdeteksi, misalnya karena lid ditutup. Sudut muncul lagi begitu layarnya aktif."
+          }
+        }
+      }
+    },
     "The bottom corners of your MacBook screen are now rounded." : {
       "localizations" : {
         "id" : {
@@ -717,16 +707,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ikon hilang setelah panel ini ditutup. Tekan %@, atau buka lagi RoundedCorners dari Spotlight, untuk kembali ke sini."
-          }
-        }
-      }
-    },
-    "The MacBook screen is not detected, for example because the lid is closed. The corners come back once the screen is on." : {
-      "localizations" : {
-        "id" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Layar MacBook tidak terdeteksi, misalnya karena lid ditutup. Sudut muncul lagi begitu layarnya aktif."
           }
         }
       }
@@ -807,6 +787,56 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Selamat datang di RoundedCorners"
+          }
+        }
+      }
+    },
+    "macOS needs your approval in System Settings > General > Login Items." : {
+      "localizations" : {
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "macOS meminta persetujuanmu di System Settings > General > Login Items."
+          }
+        }
+      }
+    },
+    "make the radius bigger" : {
+      "localizations" : {
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "perbesar radius"
+          }
+        }
+      }
+    },
+    "make the radius smaller" : {
+      "localizations" : {
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "perkecil radius"
+          }
+        }
+      }
+    },
+    "open or close the settings" : {
+      "localizations" : {
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "buka atau tutup pengaturan"
+          }
+        }
+      }
+    },
+    "turn the corners on or off" : {
+      "localizations" : {
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "nyalakan atau matikan sudut"
           }
         }
       }
