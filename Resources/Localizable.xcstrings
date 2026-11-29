@@ -121,6 +121,26 @@
         }
       }
     },
+    "Corners off" : {
+      "localizations" : {
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sudut mati"
+          }
+        }
+      }
+    },
+    "Corners on" : {
+      "localizations" : {
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sudut nyala"
+          }
+        }
+      }
+    },
     "Could not change open at login: %@" : {
       "localizations" : {
         "id" : {
@@ -521,6 +541,36 @@
         }
       }
     },
+    "Rounded corners off" : {
+      "localizations" : {
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sudut melengkung mati"
+          }
+        }
+      }
+    },
+    "Rounded corners on" : {
+      "localizations" : {
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sudut melengkung nyala"
+          }
+        }
+      }
+    },
+    "Rounded corners paused until %@" : {
+      "localizations" : {
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sudut melengkung dijeda sampai %@"
+          }
+        }
+      }
+    },
     "Rounded Corners, %@" : {
       "localizations" : {
         "id" : {
@@ -537,6 +587,36 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pengaturan RoundedCorners.json"
+          }
+        }
+      }
+    },
+    "RoundedCorners: off\nRight-click to turn on" : {
+      "localizations" : {
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "RoundedCorners: mati\nKlik kanan untuk menyalakan"
+          }
+        }
+      }
+    },
+    "RoundedCorners: on\nRight-click to turn off" : {
+      "localizations" : {
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "RoundedCorners: nyala\nKlik kanan untuk mematikan"
+          }
+        }
+      }
+    },
+    "RoundedCorners: paused until %@\nRight-click to resume" : {
+      "localizations" : {
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "RoundedCorners: dijeda sampai %@\nKlik kanan untuk melanjutkan"
           }
         }
       }

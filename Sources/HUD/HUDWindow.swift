@@ -33,7 +33,7 @@ final class HUDWindow {
     func showCorners(enabled: Bool) {
         show(
             symbol: enabled ? "rectangle.roundedbottom" : "rectangle",
-            text: enabled ? "Sudut nyala" : "Sudut mati"
+            text: enabled ? String(localized: "Corners on") : String(localized: "Corners off")
         )
     }
 

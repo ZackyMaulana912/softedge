@@ -148,16 +148,16 @@ final class StatusItemController: NSObject, NSPopoverDelegate {
         if let until = settings.pausedUntil {
             let time = PauseSchedule.label(for: until)
             name = "pause.rectangle"
-            description = "Sudut melengkung dijeda sampai \(time)"
-            button.toolTip = "RoundedCorners: dijeda sampai \(time)\nKlik kanan untuk melanjutkan"
+            description = String(localized: "Rounded corners paused until \(time)")
+            button.toolTip = String(localized: "RoundedCorners: paused until \(time)\nRight-click to resume")
         } else if settings.isEnabled {
             name = "rectangle.roundedbottom"
-            description = "Sudut melengkung nyala"
-            button.toolTip = "RoundedCorners: nyala\nKlik kanan untuk mematikan"
+            description = String(localized: "Rounded corners on")
+            button.toolTip = String(localized: "RoundedCorners: on\nRight-click to turn off")
         } else {
             name = "rectangle"
-            description = "Sudut melengkung mati"
-            button.toolTip = "RoundedCorners: mati\nKlik kanan untuk menyalakan"
+            description = String(localized: "Rounded corners off")
+            button.toolTip = String(localized: "RoundedCorners: off\nRight-click to turn on")
         }
 
         if let image = NSImage(systemSymbolName: name, accessibilityDescription: description) {
