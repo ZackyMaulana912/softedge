@@ -7,22 +7,22 @@ struct WelcomeCard: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
-            Text("Selamat datang di RoundedCorners")
+            Text("Welcome to RoundedCorners")
                 .font(.system(size: 13, weight: .semibold))
 
             VStack(alignment: .leading, spacing: 6) {
-                tip("rectangle.roundedbottom", "Sudut bawah layar MacBook sekarang sudah melengkung.")
-                tip("slider.horizontal.3", "Atur besar lengkungannya di bawah, layar langsung ikut berubah.")
-                tip("cursorarrow.click.2", "Klik kanan ikon di menu bar untuk menyalakan atau mematikan.")
+                tip("rectangle.roundedbottom", "The bottom corners of your MacBook screen are now rounded.")
+                tip("slider.horizontal.3", "Set how round they are below, the screen follows right away.")
+                tip("cursorarrow.click.2", "Right-click the menu bar icon to turn them on or off.")
                 if shortcutsEnabled {
-                    tip("keyboard", "Atau tekan \(AppShortcut.toggle.keys) dari app mana saja.")
+                    tip("keyboard", "Or press \(AppShortcut.toggle.keys) from any app.")
                 }
             }
             .font(.caption)
 
             HStack {
                 Spacer()
-                Button("Mengerti", action: onDismiss)
+                Button("Got it", action: onDismiss)
                     .controlSize(.small)
                     .keyboardShortcut(.defaultAction)
             }
@@ -35,7 +35,7 @@ struct WelcomeCard: View {
         .accessibilityElement(children: .contain)
     }
 
-    private func tip(_ symbol: String, _ text: String) -> some View {
+    private func tip(_ symbol: String, _ text: LocalizedStringKey) -> some View {
         HStack(alignment: .firstTextBaseline, spacing: 6) {
             Image(systemName: symbol)
                 .foregroundStyle(Color.accentColor)

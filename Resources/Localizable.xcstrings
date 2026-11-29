@@ -167,6 +167,16 @@
         }
       }
     },
+    "Got it" : {
+      "localizations" : {
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mengerti"
+          }
+        }
+      }
+    },
     "Hide menu bar icon" : {
       "localizations" : {
         "id" : {
@@ -229,9 +239,6 @@
           }
         }
       }
-    },
-    "Mengerti" : {
-
     },
     "Muat pengaturan dari file" : {
 
@@ -312,6 +319,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Buka halaman rilis versi %@ di GitHub"
+          }
+        }
+      }
+    },
+    "Or press %@ from any app." : {
+      "localizations" : {
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Atau tekan %@ dari app mana saja."
           }
         }
       }
@@ -416,6 +433,16 @@
         }
       }
     },
+    "Right-click the menu bar icon to turn them on or off." : {
+      "localizations" : {
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Klik kanan ikon di menu bar untuk menyalakan atau mematikan."
+          }
+        }
+      }
+    },
     "Rounded Corners" : {
       "localizations" : {
         "id" : {
@@ -436,8 +463,15 @@
         }
       }
     },
-    "Selamat datang di RoundedCorners" : {
-
+    "Set how round they are below, the screen follows right away." : {
+      "localizations" : {
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Atur besar lengkungannya di bawah, layar langsung ikut berubah."
+          }
+        }
+      }
     },
     "Simpan pengaturan ke file" : {
 
@@ -448,6 +482,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Kecil"
+          }
+        }
+      }
+    },
+    "The bottom corners of your MacBook screen are now rounded." : {
+      "localizations" : {
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sudut bawah layar MacBook sekarang sudah melengkung."
           }
         }
       }
@@ -528,6 +572,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Versi %@"
+          }
+        }
+      }
+    },
+    "Welcome to RoundedCorners" : {
+      "localizations" : {
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Selamat datang di RoundedCorners"
           }
         }
       }
