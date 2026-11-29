@@ -48,7 +48,7 @@ struct SettingsView: View {
 
     private var optionsSection: some View {
         VStack(alignment: .leading, spacing: 10) {
-            SwitchRow("Buka otomatis saat login", isOn: launchBinding)
+            SwitchRow("Open at login", isOn: launchBinding)
 
             if let launchMessage {
                 Text(launchMessage)
@@ -57,15 +57,15 @@ struct SettingsView: View {
                     .fixedSize(horizontal: false, vertical: true)
             }
             if launchNeedsApproval {
-                Button("Buka Pengaturan Login Items") {
+                Button("Open Login Items Settings") {
                     LaunchAtLogin.openSystemSettings()
                 }
                 .controlSize(.small)
             }
 
-            SwitchRow("Tutup panel saat kursor menjauh", isOn: $settings.autoClosesPopover)
+            SwitchRow("Close the panel when the pointer moves away", isOn: $settings.autoClosesPopover)
 
-            SwitchRow("Shortcut keyboard", isOn: $settings.shortcutsEnabled)
+            SwitchRow("Keyboard shortcuts", isOn: $settings.shortcutsEnabled)
 
             if settings.shortcutsEnabled {
                 VStack(alignment: .leading, spacing: 2) {
@@ -84,12 +84,12 @@ struct SettingsView: View {
                 .foregroundStyle(.secondary)
             }
 
-            SwitchRow("Sembunyikan ikon menu bar", isOn: $settings.hidesMenuBarIcon)
+            SwitchRow("Hide menu bar icon", isOn: $settings.hidesMenuBarIcon)
 
             if settings.hidesMenuBarIcon {
                 Text(settings.shortcutsEnabled
-                    ? "Ikon hilang setelah panel ini ditutup. Tekan \(AppShortcut.settings.keys), atau buka lagi RoundedCorners dari Spotlight, untuk kembali ke sini."
-                    : "Ikon hilang setelah panel ini ditutup. Buka lagi RoundedCorners dari Spotlight atau Launchpad untuk kembali ke sini.")
+                    ? "The icon goes away once this panel closes. Press \(AppShortcut.settings.keys), or open RoundedCorners again from Spotlight, to come back here."
+                    : "The icon goes away once this panel closes. Open RoundedCorners again from Spotlight or Launchpad to come back here.")
                     .font(.caption)
                     .foregroundStyle(.secondary)
                     .fixedSize(horizontal: false, vertical: true)
@@ -115,7 +115,7 @@ struct SettingsView: View {
                     try LaunchAtLogin.setEnabled(newValue)
                     launchMessage = nil
                 } catch {
-                    launchMessage = "Gagal mengubah buka otomatis saat login: \(error.localizedDescription)"
+                    launchMessage = String(localized: "Could not change open at login: \(error.localizedDescription)")
                     NSLog("RoundedCorners: launch at login failed: %@", String(describing: error))
                 }
                 refreshLaunchAtLogin()
@@ -127,7 +127,7 @@ struct SettingsView: View {
         launchAtLogin = LaunchAtLogin.isEnabled
         launchNeedsApproval = LaunchAtLogin.needsApproval
         if launchNeedsApproval && launchMessage == nil {
-            launchMessage = "macOS meminta persetujuanmu di System Settings > General > Login Items."
+            launchMessage = String(localized: "macOS needs your approval in System Settings > General > Login Items.")
         }
     }
 }

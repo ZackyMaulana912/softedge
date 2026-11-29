@@ -36,8 +36,25 @@
     "Buka halaman rilis versi %@ di GitHub" : {
 
     },
-    "Buka Pengaturan Login Items" : {
-
+    "Close the panel when the pointer moves away" : {
+      "localizations" : {
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tutup panel saat kursor menjauh"
+          }
+        }
+      }
+    },
+    "Could not change open at login: %@" : {
+      "localizations" : {
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gagal mengubah buka otomatis saat login: %@"
+          }
+        }
+      }
     },
     "Ekspor..." : {
 
@@ -45,17 +62,41 @@
     "File pengaturan" : {
 
     },
-    "Ikon hilang setelah panel ini ditutup. Buka lagi RoundedCorners dari Spotlight atau Launchpad untuk kembali ke sini." : {
-
-    },
-    "Ikon hilang setelah panel ini ditutup. Tekan %@, atau buka lagi RoundedCorners dari Spotlight, untuk kembali ke sini." : {
-
+    "Hide menu bar icon" : {
+      "localizations" : {
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sembunyikan ikon menu bar"
+          }
+        }
+      }
     },
     "Impor..." : {
 
     },
     "Keluar" : {
 
+    },
+    "Keyboard shortcuts" : {
+      "localizations" : {
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Shortcut keyboard"
+          }
+        }
+      }
+    },
+    "macOS needs your approval in System Settings > General > Login Items." : {
+      "localizations" : {
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "macOS meminta persetujuanmu di System Settings > General > Login Items."
+          }
+        }
+      }
     },
     "Memeriksa..." : {
 
@@ -82,6 +123,26 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Nyala"
+          }
+        }
+      }
+    },
+    "Open at login" : {
+      "localizations" : {
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Buka otomatis saat login"
+          }
+        }
+      }
+    },
+    "Open Login Items Settings" : {
+      "localizations" : {
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Buka Pengaturan Login Items"
           }
         }
       }
@@ -193,6 +254,26 @@
     },
     "Tanya GitHub apakah ada versi yang lebih baru" : {
 
+    },
+    "The icon goes away once this panel closes. Open RoundedCorners again from Spotlight or Launchpad to come back here." : {
+      "localizations" : {
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ikon hilang setelah panel ini ditutup. Buka lagi RoundedCorners dari Spotlight atau Launchpad untuk kembali ke sini."
+          }
+        }
+      }
+    },
+    "The icon goes away once this panel closes. Press %@, or open RoundedCorners again from Spotlight, to come back here." : {
+      "localizations" : {
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ikon hilang setelah panel ini ditutup. Tekan %@, atau buka lagi RoundedCorners dari Spotlight, untuk kembali ke sini."
+          }
+        }
+      }
     },
     "The MacBook screen is not detected, for example because the lid is closed. The corners come back once the screen is on." : {
       "localizations" : {
