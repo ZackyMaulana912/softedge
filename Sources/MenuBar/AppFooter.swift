@@ -16,7 +16,7 @@ struct AppFooter: View {
     var body: some View {
         HStack(alignment: .center) {
             VStack(alignment: .leading, spacing: 2) {
-                Text("Versi \(version)")
+                Text("Version \(version)")
                     .foregroundStyle(.secondary)
                 updateStatus
             }
@@ -24,9 +24,9 @@ struct AppFooter: View {
 
             Spacer()
 
-            Button("Keluar", action: onQuit)
+            Button("Quit", action: onQuit)
                 .keyboardShortcut("q")
-                .help("Tutup RoundedCorners")
+                .help("Quit RoundedCorners")
         }
     }
 
@@ -34,31 +34,31 @@ struct AppFooter: View {
     private var updateStatus: some View {
         switch updates.state {
         case .idle:
-            checkButton("Cek pembaruan")
+            checkButton("Check for updates")
         case .checking:
             HStack(spacing: 4) {
                 ProgressView()
                     .controlSize(.mini)
-                Text("Memeriksa...")
+                Text("Checking...")
             }
             .foregroundStyle(.secondary)
         case .upToDate:
-            Label("Sudah versi terbaru", systemImage: "checkmark")
+            Label("Up to date", systemImage: "checkmark")
                 .foregroundStyle(.secondary)
         case .available(let version, let page):
-            Button("Unduh versi \(version)") {
+            Button("Download version \(version)") {
                 NSWorkspace.shared.open(page)
             }
             .buttonStyle(.link)
-            .help("Buka halaman rilis versi \(version) di GitHub")
+            .help("Open the release page of version \(version) on GitHub")
         case .failed(let message):
             VStack(alignment: .leading, spacing: 2) {
                 HStack(spacing: 4) {
                     Text(message)
                         .foregroundStyle(.secondary)
-                    checkButton("Coba lagi")
+                    checkButton("Try again")
                 }
-                Button("Buka halaman rilis") {
+                Button("Open release page") {
                     NSWorkspace.shared.open(Self.releasesURL)
                 }
                 .buttonStyle(.link)
@@ -66,11 +66,11 @@ struct AppFooter: View {
         }
     }
 
-    private func checkButton(_ title: String) -> some View {
+    private func checkButton(_ title: LocalizedStringKey) -> some View {
         Button(title) {
             Task { await updates.check() }
         }
         .buttonStyle(.link)
-        .help("Tanya GitHub apakah ada versi yang lebih baru")
+        .help("Ask GitHub whether a newer version is out")
     }
 }

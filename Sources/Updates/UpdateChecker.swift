@@ -24,7 +24,7 @@ final class UpdateChecker {
         do {
             let release = try await Self.fetchLatestRelease()
             guard let latest = AppVersion(release.tagName), let current = AppVersion.current else {
-                state = .failed("Nomor versi tidak terbaca")
+                state = .failed(String(localized: "Could not read the version number"))
                 return
             }
             state = latest > current
@@ -62,18 +62,18 @@ final class UpdateChecker {
     private static func message(for error: Error) -> String {
         switch error {
         case let error as URLError where error.code == .notConnectedToInternet || error.code == .networkConnectionLost:
-            return "Tidak ada koneksi internet"
+            return String(localized: "No internet connection")
         case let error as URLError where error.code == .timedOut:
-            return "GitHub tidak menjawab"
+            return String(localized: "GitHub is not answering")
         case CheckError.status(404):
-            return "Belum ada rilis di GitHub"
+            return String(localized: "No release on GitHub yet")
         // GitHub allows 60 requests per hour without signing in.
         case CheckError.status(403), CheckError.status(429):
-            return "Terlalu sering, coba lagi nanti"
+            return String(localized: "Too many checks, try again later")
         case CheckError.status(let code) where (500...599).contains(code):
-            return "GitHub sedang gangguan"
+            return String(localized: "GitHub is having trouble")
         default:
-            return "Gagal memeriksa"
+            return String(localized: "Check failed")
         }
     }
 }

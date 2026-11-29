@@ -31,6 +31,16 @@
         }
       }
     },
+    "Ask GitHub whether a newer version is out" : {
+      "localizations" : {
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tanya GitHub apakah ada versi yang lebih baru"
+          }
+        }
+      }
+    },
     "Both" : {
       "localizations" : {
         "id" : {
@@ -41,11 +51,35 @@
         }
       }
     },
-    "Buka halaman rilis" : {
-
+    "Check failed" : {
+      "localizations" : {
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gagal memeriksa"
+          }
+        }
+      }
     },
-    "Buka halaman rilis versi %@ di GitHub" : {
-
+    "Check for updates" : {
+      "localizations" : {
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cek pembaruan"
+          }
+        }
+      }
+    },
+    "Checking..." : {
+      "localizations" : {
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Memeriksa..."
+          }
+        }
+      }
     },
     "Close the panel when the pointer moves away" : {
       "localizations" : {
@@ -87,11 +121,51 @@
         }
       }
     },
+    "Could not read the version number" : {
+      "localizations" : {
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nomor versi tidak terbaca"
+          }
+        }
+      }
+    },
+    "Download version %@" : {
+      "localizations" : {
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unduh versi %@"
+          }
+        }
+      }
+    },
     "Ekspor..." : {
 
     },
     "File pengaturan" : {
 
+    },
+    "GitHub is having trouble" : {
+      "localizations" : {
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "GitHub sedang gangguan"
+          }
+        }
+      }
+    },
+    "GitHub is not answering" : {
+      "localizations" : {
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "GitHub tidak menjawab"
+          }
+        }
+      }
     },
     "Hide menu bar icon" : {
       "localizations" : {
@@ -104,9 +178,6 @@
       }
     },
     "Impor..." : {
-
-    },
-    "Keluar" : {
 
     },
     "Keyboard shortcuts" : {
@@ -159,14 +230,31 @@
         }
       }
     },
-    "Memeriksa..." : {
-
-    },
     "Mengerti" : {
 
     },
     "Muat pengaturan dari file" : {
 
+    },
+    "No internet connection" : {
+      "localizations" : {
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tidak ada koneksi internet"
+          }
+        }
+      }
+    },
+    "No release on GitHub yet" : {
+      "localizations" : {
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Belum ada rilis di GitHub"
+          }
+        }
+      }
     },
     "Off" : {
       "localizations" : {
@@ -204,6 +292,26 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Buka Pengaturan Login Items"
+          }
+        }
+      }
+    },
+    "Open release page" : {
+      "localizations" : {
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Buka halaman rilis"
+          }
+        }
+      }
+    },
+    "Open the release page of version %@ on GitHub" : {
+      "localizations" : {
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Buka halaman rilis versi %@ di GitHub"
           }
         }
       }
@@ -254,6 +362,26 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Dijeda sampai %@"
+          }
+        }
+      }
+    },
+    "Quit" : {
+      "localizations" : {
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keluar"
+          }
+        }
+      }
+    },
+    "Quit RoundedCorners" : {
+      "localizations" : {
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tutup RoundedCorners"
           }
         }
       }
@@ -324,12 +452,6 @@
         }
       }
     },
-    "Sudah versi terbaru" : {
-
-    },
-    "Tanya GitHub apakah ada versi yang lebih baru" : {
-
-    },
     "The icon goes away once this panel closes. Open RoundedCorners again from Spotlight or Launchpad to come back here." : {
       "localizations" : {
         "id" : {
@@ -360,11 +482,25 @@
         }
       }
     },
-    "Tutup RoundedCorners" : {
-
+    "Too many checks, try again later" : {
+      "localizations" : {
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Terlalu sering, coba lagi nanti"
+          }
+        }
+      }
     },
-    "Unduh versi %@" : {
-
+    "Try again" : {
+      "localizations" : {
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Coba lagi"
+          }
+        }
+      }
     },
     "Until morning" : {
       "localizations" : {
@@ -376,8 +512,25 @@
         }
       }
     },
-    "Versi %@" : {
-
+    "Up to date" : {
+      "localizations" : {
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sudah versi terbaru"
+          }
+        }
+      }
+    },
+    "Version %@" : {
+      "localizations" : {
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Versi %@"
+          }
+        }
+      }
     }
   },
   "version" : "1.0"
