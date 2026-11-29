@@ -21,14 +21,14 @@ struct SettingsView: View {
                 isOn: cornersBinding,
                 radius: settings.radius,
                 corners: settings.corners,
-                subtitle: settings.pausedUntil == nil ? nil : "Dijeda"
+                subtitle: settings.pausedUntil == nil ? nil : String(localized: "Paused")
             )
             if settings.isEnabled {
                 PauseRow(settings: settings)
             }
             if settings.isEnabled && !status.hasBuiltinScreen {
                 Label(
-                    "Layar MacBook tidak terdeteksi, misalnya karena lid ditutup. Sudut muncul lagi begitu layarnya aktif.",
+                    "The MacBook screen is not detected, for example because the lid is closed. The corners come back once the screen is on.",
                     systemImage: "info.circle"
                 )
                 .font(.caption)

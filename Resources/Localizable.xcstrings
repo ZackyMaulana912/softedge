@@ -1,5 +1,228 @@
 {
   "sourceLanguage" : "en",
-  "strings" : {},
+  "strings" : {
+    "%@: %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@: %2$@"
+          }
+        }
+      }
+    },
+    "%lld" : {
+
+    },
+    "%lld poin" : {
+
+    },
+    "%lld pt" : {
+
+    },
+    "1 hour" : {
+      "localizations" : {
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1 jam"
+          }
+        }
+      }
+    },
+    "Buka halaman rilis" : {
+
+    },
+    "Buka halaman rilis versi %@ di GitHub" : {
+
+    },
+    "Buka Pengaturan Login Items" : {
+
+    },
+    "Ekspor..." : {
+
+    },
+    "File pengaturan" : {
+
+    },
+    "Ikon hilang setelah panel ini ditutup. Buka lagi RoundedCorners dari Spotlight atau Launchpad untuk kembali ke sini." : {
+
+    },
+    "Ikon hilang setelah panel ini ditutup. Tekan %@, atau buka lagi RoundedCorners dari Spotlight, untuk kembali ke sini." : {
+
+    },
+    "Impor..." : {
+
+    },
+    "Keluar" : {
+
+    },
+    "Memeriksa..." : {
+
+    },
+    "Mengerti" : {
+
+    },
+    "Muat pengaturan dari file" : {
+
+    },
+    "Off" : {
+      "localizations" : {
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mati"
+          }
+        }
+      }
+    },
+    "On" : {
+      "localizations" : {
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nyala"
+          }
+        }
+      }
+    },
+    "Pause" : {
+      "localizations" : {
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jeda"
+          }
+        }
+      }
+    },
+    "Pause for 1 hour" : {
+      "localizations" : {
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jeda 1 jam"
+          }
+        }
+      }
+    },
+    "Pause until %@" : {
+      "localizations" : {
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jeda sampai %@"
+          }
+        }
+      }
+    },
+    "Paused" : {
+      "localizations" : {
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dijeda"
+          }
+        }
+      }
+    },
+    "Paused until %@" : {
+      "localizations" : {
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dijeda sampai %@"
+          }
+        }
+      }
+    },
+    "Radius sudut" : {
+
+    },
+    "Resume" : {
+      "localizations" : {
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lanjutkan"
+          }
+        }
+      }
+    },
+    "Resume now" : {
+      "localizations" : {
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lanjutkan sekarang"
+          }
+        }
+      }
+    },
+    "Rounded Corners" : {
+      "localizations" : {
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sudut Melengkung"
+          }
+        }
+      }
+    },
+    "Rounded Corners, %@" : {
+      "localizations" : {
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sudut Melengkung, %@"
+          }
+        }
+      }
+    },
+    "Selamat datang di RoundedCorners" : {
+
+    },
+    "Simpan pengaturan ke file" : {
+
+    },
+    "Sudah versi terbaru" : {
+
+    },
+    "Sudut" : {
+
+    },
+    "Tanya GitHub apakah ada versi yang lebih baru" : {
+
+    },
+    "The MacBook screen is not detected, for example because the lid is closed. The corners come back once the screen is on." : {
+      "localizations" : {
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Layar MacBook tidak terdeteksi, misalnya karena lid ditutup. Sudut muncul lagi begitu layarnya aktif."
+          }
+        }
+      }
+    },
+    "Tutup RoundedCorners" : {
+
+    },
+    "Unduh versi %@" : {
+
+    },
+    "Until morning" : {
+      "localizations" : {
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sampai besok pagi"
+          }
+        }
+      }
+    },
+    "Versi %@" : {
+
+    }
+  },
   "version" : "1.0"
 }

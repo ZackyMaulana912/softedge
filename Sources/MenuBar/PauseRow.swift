@@ -10,32 +10,32 @@ struct PauseRow: View {
                 Image(systemName: "pause.circle")
                     .foregroundStyle(.secondary)
                     .accessibilityHidden(true)
-                Text("Dijeda sampai \(PauseSchedule.label(for: until))")
+                Text("Paused until \(PauseSchedule.label(for: until))")
                     .font(.caption)
                     .foregroundStyle(.secondary)
                 Spacer(minLength: 0)
-                Button("Lanjutkan") {
+                Button("Resume") {
                     settings.resume()
                 }
                 .buttonStyle(ChipButtonStyle(isSelected: true))
-                .accessibilityLabel("Lanjutkan sekarang")
+                .accessibilityLabel("Resume now")
             } else {
-                Text("Jeda")
+                Text("Pause")
                     .font(.caption)
                     .foregroundStyle(.secondary)
-                    // Each button below says "Jeda" itself.
+                    // Each button below says "Pause" itself.
                     .accessibilityHidden(true)
                 Spacer(minLength: 0)
-                Button("1 jam") {
+                Button("1 hour") {
                     settings.pause(until: PauseSchedule.oneHour())
                 }
                 .buttonStyle(ChipButtonStyle())
-                .accessibilityLabel("Jeda 1 jam")
-                Button("Sampai besok pagi") {
+                .accessibilityLabel("Pause for 1 hour")
+                Button("Until morning") {
                     settings.pause(until: PauseSchedule.nextMorning())
                 }
                 .buttonStyle(ChipButtonStyle())
-                .accessibilityLabel("Jeda sampai \(PauseSchedule.label(for: PauseSchedule.nextMorning()))")
+                .accessibilityLabel("Pause until \(PauseSchedule.label(for: PauseSchedule.nextMorning()))")
             }
         }
     }

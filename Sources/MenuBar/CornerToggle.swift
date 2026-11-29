@@ -6,7 +6,7 @@ struct CornerToggle: View {
     @Binding var isOn: Bool
     let radius: Double
     var corners: CornerSelection = .both
-    /// Replaces "Nyala" / "Mati", for example while paused.
+    /// Replaces "On" / "Off", for example while paused.
     var subtitle: String?
 
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
@@ -24,10 +24,10 @@ struct CornerToggle: View {
                     .frame(width: 60, height: 42)
 
                 VStack(alignment: .leading, spacing: 2) {
-                    Text("Sudut Melengkung")
+                    Text("Rounded Corners")
                         .font(.system(size: 13, weight: .semibold))
                         .lineLimit(1)
-                    Text(subtitle ?? (isOn ? "Nyala" : "Mati"))
+                    Text(subtitle ?? (isOn ? String(localized: "On") : String(localized: "Off")))
                         .font(.system(size: 11))
                         .foregroundStyle(.secondary)
                 }
@@ -44,7 +44,13 @@ struct CornerToggle: View {
         .buttonStyle(.plain)
         .accessibilityRepresentation {
             // While paused the switch reads as off, so say why.
-            Toggle(subtitle.map { "Sudut Melengkung, \($0.lowercased())" } ?? "Sudut Melengkung", isOn: $isOn)
+            Toggle(isOn: $isOn) {
+                if let subtitle {
+                    Text("Rounded Corners, \(subtitle.lowercased())")
+                } else {
+                    Text("Rounded Corners")
+                }
+            }
         }
     }
 }
