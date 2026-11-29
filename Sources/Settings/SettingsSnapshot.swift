@@ -24,8 +24,8 @@ struct SettingsSnapshot: Codable, Equatable, Sendable {
 
         var errorDescription: String? {
             switch self {
-            case .notSettings: return "File ini bukan pengaturan RoundedCorners."
-            case .newerFormat: return "File ini dibuat versi RoundedCorners yang lebih baru. Perbarui app dulu."
+            case .notSettings: return String(localized: "This file is not a RoundedCorners settings file.")
+            case .newerFormat: return String(localized: "This file was made by a newer version of RoundedCorners. Update the app first.")
             }
         }
     }

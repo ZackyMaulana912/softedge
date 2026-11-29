@@ -81,6 +81,16 @@
         }
       }
     },
+    "Choose a RoundedCorners settings file you exported before." : {
+      "localizations" : {
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pilih file pengaturan RoundedCorners yang pernah diekspor."
+          }
+        }
+      }
+    },
     "Close the panel when the pointer moves away" : {
       "localizations" : {
         "id" : {
@@ -121,12 +131,32 @@
         }
       }
     },
+    "Could not open the file: %@" : {
+      "localizations" : {
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gagal membuka file: %@"
+          }
+        }
+      }
+    },
     "Could not read the version number" : {
       "localizations" : {
         "id" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Nomor versi tidak terbaca"
+          }
+        }
+      }
+    },
+    "Could not save: %@" : {
+      "localizations" : {
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gagal menyimpan: %@"
           }
         }
       }
@@ -141,11 +171,25 @@
         }
       }
     },
-    "Ekspor..." : {
-
+    "Export Settings" : {
+      "localizations" : {
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ekspor pengaturan"
+          }
+        }
+      }
     },
-    "File pengaturan" : {
-
+    "Export..." : {
+      "localizations" : {
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ekspor..."
+          }
+        }
+      }
     },
     "GitHub is having trouble" : {
       "localizations" : {
@@ -187,8 +231,25 @@
         }
       }
     },
-    "Impor..." : {
-
+    "Import Settings" : {
+      "localizations" : {
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Impor pengaturan"
+          }
+        }
+      }
+    },
+    "Import..." : {
+      "localizations" : {
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Impor..."
+          }
+        }
+      }
     },
     "Keyboard shortcuts" : {
       "localizations" : {
@@ -220,6 +281,16 @@
         }
       }
     },
+    "Load the settings from a file" : {
+      "localizations" : {
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Muat pengaturan dari file"
+          }
+        }
+      }
+    },
     "macOS needs your approval in System Settings > General > Login Items." : {
       "localizations" : {
         "id" : {
@@ -239,9 +310,6 @@
           }
         }
       }
-    },
-    "Muat pengaturan dari file" : {
-
     },
     "No internet connection" : {
       "localizations" : {
@@ -463,6 +531,46 @@
         }
       }
     },
+    "RoundedCorners Settings.json" : {
+      "localizations" : {
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pengaturan RoundedCorners.json"
+          }
+        }
+      }
+    },
+    "Save the RoundedCorners settings to use again or to take to another Mac." : {
+      "localizations" : {
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Simpan pengaturan RoundedCorners untuk dipakai lagi atau dibawa ke Mac lain."
+          }
+        }
+      }
+    },
+    "Save the settings to a file" : {
+      "localizations" : {
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Simpan pengaturan ke file"
+          }
+        }
+      }
+    },
+    "Saved to %@." : {
+      "localizations" : {
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tersimpan di %@."
+          }
+        }
+      }
+    },
     "Set how round they are below, the screen follows right away." : {
       "localizations" : {
         "id" : {
@@ -473,8 +581,25 @@
         }
       }
     },
-    "Simpan pengaturan ke file" : {
-
+    "Settings file" : {
+      "localizations" : {
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "File pengaturan"
+          }
+        }
+      }
+    },
+    "Settings loaded from %@." : {
+      "localizations" : {
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pengaturan dimuat dari %@."
+          }
+        }
+      }
     },
     "Small" : {
       "localizations" : {
@@ -522,6 +647,26 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Layar MacBook tidak terdeteksi, misalnya karena lid ditutup. Sudut muncul lagi begitu layarnya aktif."
+          }
+        }
+      }
+    },
+    "This file is not a RoundedCorners settings file." : {
+      "localizations" : {
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "File ini bukan pengaturan RoundedCorners."
+          }
+        }
+      }
+    },
+    "This file was made by a newer version of RoundedCorners. Update the app first." : {
+      "localizations" : {
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "File ini dibuat versi RoundedCorners yang lebih baru. Perbarui app dulu."
           }
         }
       }

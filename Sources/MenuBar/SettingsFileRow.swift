@@ -12,20 +12,20 @@ struct SettingsFileRow: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 4) {
             HStack {
-                Text("File pengaturan")
+                Text("Settings file")
                 Spacer()
-                Button("Ekspor...") {
+                Button("Export...") {
                     note = SettingsFile.export(settings) ?? note
                     reopen()
                 }
                 .controlSize(.small)
-                .help("Simpan pengaturan ke file")
-                Button("Impor...") {
+                .help("Save the settings to a file")
+                Button("Import...") {
                     note = SettingsFile.importFile(into: settings) ?? note
                     reopen()
                 }
                 .controlSize(.small)
-                .help("Muat pengaturan dari file")
+                .help("Load the settings from a file")
             }
             if let note {
                 Text(note)

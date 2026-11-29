@@ -7,19 +7,19 @@ enum SettingsFile {
     /// Returns a short note for the popover, or nil when the dialog was cancelled.
     static func export(_ settings: AppSettings) -> String? {
         let panel = NSSavePanel()
-        panel.title = "Ekspor pengaturan"
-        panel.message = "Simpan pengaturan RoundedCorners untuk dipakai lagi atau dibawa ke Mac lain."
-        panel.nameFieldStringValue = "Pengaturan RoundedCorners.json"
+        panel.title = String(localized: "Export Settings")
+        panel.message = String(localized: "Save the RoundedCorners settings to use again or to take to another Mac.")
+        panel.nameFieldStringValue = String(localized: "RoundedCorners Settings.json")
         panel.allowedContentTypes = [.json]
         panel.canCreateDirectories = true
         guard panel.runModal() == .OK, let url = panel.url else { return nil }
 
         do {
             try SettingsSnapshot(settings).data().write(to: url, options: .atomic)
-            return "Tersimpan di \(url.lastPathComponent)."
+            return String(localized: "Saved to \(url.lastPathComponent).")
         } catch {
             NSLog("RoundedCorners: export failed: %@", String(describing: error))
-            return "Gagal menyimpan: \(error.localizedDescription)"
+            return String(localized: "Could not save: \(error.localizedDescription)")
         }
     }
 
@@ -28,8 +28,8 @@ enum SettingsFile {
 
     static func importFile(into settings: AppSettings) -> String? {
         let panel = NSOpenPanel()
-        panel.title = "Impor pengaturan"
-        panel.message = "Pilih file pengaturan RoundedCorners yang pernah diekspor."
+        panel.title = String(localized: "Import Settings")
+        panel.message = String(localized: "Choose a RoundedCorners settings file you exported before.")
         panel.allowedContentTypes = [.json]
         panel.allowsMultipleSelection = false
         panel.canChooseDirectories = false
@@ -40,12 +40,12 @@ enum SettingsFile {
             guard size <= largestFile else { throw SettingsSnapshot.ReadError.notSettings }
             let snapshot = try SettingsSnapshot.read(Data(contentsOf: url))
             snapshot.apply(to: settings)
-            return "Pengaturan dimuat dari \(url.lastPathComponent)."
+            return String(localized: "Settings loaded from \(url.lastPathComponent).")
         } catch let error as SettingsSnapshot.ReadError {
             return error.localizedDescription
         } catch {
             NSLog("RoundedCorners: import failed: %@", String(describing: error))
-            return "Gagal membuka file: \(error.localizedDescription)"
+            return String(localized: "Could not open the file: \(error.localizedDescription)")
         }
     }
 }
