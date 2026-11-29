@@ -8,10 +8,10 @@ struct RadiusSection: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 6) {
             HStack {
-                Text("Sudut")
+                Text("Corners")
                     .lineLimit(1)
                 Spacer()
-                Picker("Sudut", selection: $settings.corners) {
+                Picker("Corners", selection: $settings.corners) {
                     ForEach(CornerSelection.allCases) { selection in
                         Text(selection.title).tag(selection)
                     }
@@ -24,28 +24,28 @@ struct RadiusSection: View {
             .padding(.bottom, 6)
 
             HStack {
-                Text("Radius sudut")
+                Text("Corner radius")
                 Spacer()
-                Text("\(Int(settings.radius)) pt")
+                Text(verbatim: "\(Int(settings.radius)) pt")
                     .monospacedDigit()
                     .foregroundStyle(.secondary)
                     // The slider below already reads out the value.
                     .accessibilityHidden(true)
             }
             Slider(value: radiusBinding, in: AppSettings.radiusRange) {
-                Text("Radius sudut")
+                Text("Corner radius")
             } minimumValueLabel: {
-                Text("\(Int(AppSettings.radiusRange.lowerBound))")
+                Text(verbatim: "\(Int(AppSettings.radiusRange.lowerBound))")
             } maximumValueLabel: {
-                Text("\(Int(AppSettings.radiusRange.upperBound))")
+                Text(verbatim: "\(Int(AppSettings.radiusRange.upperBound))")
             }
             .labelsHidden()
             // Without this, VoiceOver reads the 8 and 40 at the ends as buttons.
             .accessibilityRepresentation {
                 Slider(value: radiusBinding, in: AppSettings.radiusRange, step: 1) {
-                    Text("Radius sudut")
+                    Text("Corner radius")
                 }
-                .accessibilityValue("\(Int(settings.radius)) poin")
+                .accessibilityValue("\(Int(settings.radius)) points")
             }
             .font(.caption)
             .foregroundStyle(.secondary)
@@ -57,7 +57,7 @@ struct RadiusSection: View {
                         settings.radius = preset.radius
                     }
                     .buttonStyle(ChipButtonStyle(isSelected: isCurrent))
-                    .help("\(Int(preset.radius)) pt")
+                    .help(Text(verbatim: "\(Int(preset.radius)) pt"))
                     .accessibilityAddTraits(isCurrent ? .isSelected : [])
                 }
             }

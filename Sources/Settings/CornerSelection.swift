@@ -1,3 +1,5 @@
+import Foundation
+
 /// Which bottom corners get the black overlay.
 enum CornerSelection: String, CaseIterable, Identifiable, Sendable {
     case both
@@ -8,9 +10,9 @@ enum CornerSelection: String, CaseIterable, Identifiable, Sendable {
 
     var title: String {
         switch self {
-        case .both: return "Keduanya"
-        case .left: return "Kiri"
-        case .right: return "Kanan"
+        case .both: return String(localized: "Both")
+        case .left: return String(localized: "Left")
+        case .right: return String(localized: "Right")
         }
     }
 

@@ -11,14 +11,15 @@
         }
       }
     },
-    "%lld" : {
-
-    },
-    "%lld poin" : {
-
-    },
-    "%lld pt" : {
-
+    "%lld points" : {
+      "localizations" : {
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld poin"
+          }
+        }
+      }
     },
     "1 hour" : {
       "localizations" : {
@@ -26,6 +27,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "1 jam"
+          }
+        }
+      }
+    },
+    "Both" : {
+      "localizations" : {
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keduanya"
           }
         }
       }
@@ -42,6 +53,26 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Tutup panel saat kursor menjauh"
+          }
+        }
+      }
+    },
+    "Corner radius" : {
+      "localizations" : {
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Radius sudut"
+          }
+        }
+      }
+    },
+    "Corners" : {
+      "localizations" : {
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sudut"
           }
         }
       }
@@ -88,12 +119,42 @@
         }
       }
     },
+    "Large" : {
+      "localizations" : {
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Besar"
+          }
+        }
+      }
+    },
+    "Left" : {
+      "localizations" : {
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kiri"
+          }
+        }
+      }
+    },
     "macOS needs your approval in System Settings > General > Login Items." : {
       "localizations" : {
         "id" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "macOS meminta persetujuanmu di System Settings > General > Login Items."
+          }
+        }
+      }
+    },
+    "Medium" : {
+      "localizations" : {
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sedang"
           }
         }
       }
@@ -197,9 +258,6 @@
         }
       }
     },
-    "Radius sudut" : {
-
-    },
     "Resume" : {
       "localizations" : {
         "id" : {
@@ -216,6 +274,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Lanjutkan sekarang"
+          }
+        }
+      }
+    },
+    "Right" : {
+      "localizations" : {
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kanan"
           }
         }
       }
@@ -246,10 +314,17 @@
     "Simpan pengaturan ke file" : {
 
     },
-    "Sudah versi terbaru" : {
-
+    "Small" : {
+      "localizations" : {
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kecil"
+          }
+        }
+      }
     },
-    "Sudut" : {
+    "Sudah versi terbaru" : {
 
     },
     "Tanya GitHub apakah ada versi yang lebih baru" : {
