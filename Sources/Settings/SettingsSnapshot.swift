@@ -17,6 +17,8 @@ struct SettingsSnapshot: Codable, Equatable, Sendable {
     var shortcutsEnabled: Bool?
     var autoClosesPopover: Bool?
     var hidesMenuBarIcon: Bool?
+    /// Every shortcut by name, so the file shows the whole set.
+    var shortcuts: [String: KeyCombo]?
 
     enum ReadError: LocalizedError, Equatable {
         case notSettings
@@ -40,6 +42,7 @@ struct SettingsSnapshot: Codable, Equatable, Sendable {
         shortcutsEnabled = settings.shortcutsEnabled
         autoClosesPopover = settings.autoClosesPopover
         hidesMenuBarIcon = settings.hidesMenuBarIcon
+        shortcuts = ShortcutMap.named(Dictionary(uniqueKeysWithValues: AppShortcut.allCases.map { ($0, settings.combo(for: $0)) }))
     }
 
     static func read(_ data: Data) throws -> SettingsSnapshot {
@@ -73,5 +76,25 @@ struct SettingsSnapshot: Codable, Equatable, Sendable {
         if let shortcutsEnabled { settings.shortcutsEnabled = shortcutsEnabled }
         if let autoClosesPopover { settings.autoClosesPopover = autoClosesPopover }
         if let hidesMenuBarIcon { settings.hidesMenuBarIcon = hidesMenuBarIcon }
+        if let shortcuts {
+            applyShortcuts(shortcuts, to: settings)
+        }
+    }
+
+    /// The shortcuts from the file go in only together, and only when they pass the
+    /// same checks as recording them by hand: an edited file could hold ⌘C or the
+    /// same keys twice.
+    @MainActor
+    private func applyShortcuts(_ named: [String: KeyCombo], to settings: AppSettings) {
+        let previous = settings.customShortcuts
+        for (shortcut, combo) in ShortcutMap.map(fromNamed: named) {
+            settings.setCombo(combo, for: shortcut)
+        }
+        let allFine = AppShortcut.allCases.allSatisfy {
+            ShortcutProblem.check(settings.combo(for: $0), for: $0, in: settings) == nil
+        }
+        if !allFine {
+            settings.customShortcuts = previous
+        }
     }
 }

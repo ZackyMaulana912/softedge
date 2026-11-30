@@ -28,6 +28,54 @@ struct SettingsSnapshotTests {
         #expect(target.hidesMenuBarIcon)
     }
 
+    private let defaultModifiers = AppShortcut.defaultModifiers
+
+    @Test func shortcutsTravelInTheFile() throws {
+        let source = AppSettings(store: MemoryStore())
+        let combo = KeyCombo(keyCode: 40, modifiers: defaultModifiers)
+        source.setCombo(combo, for: .toggle)
+
+        let target = AppSettings(store: MemoryStore())
+        try SettingsSnapshot.read(SettingsSnapshot(source).data()).apply(to: target)
+
+        #expect(target.combo(for: .toggle) == combo)
+        #expect(target.customShortcuts.count == 1)
+    }
+
+    @Test func fileNamesEveryShortcut() throws {
+        let snapshot = SettingsSnapshot(AppSettings(store: MemoryStore()))
+        #expect(snapshot.shortcuts?.count == AppShortcut.allCases.count)
+    }
+
+    @Test(arguments: [
+        // Command C alone would take over copying in every app.
+        #"{"toggle": {"key": 8, "modifiers": ["command"]}}"#,
+        // The same keys as the settings shortcut.
+        #"{"toggle": {"key": 35, "modifiers": ["control", "option", "command"]}}"#,
+    ])
+    func unsafeShortcutsFromAFileAreSkipped(shortcuts: String) throws {
+        let settings = AppSettings(store: MemoryStore())
+        let kept = KeyCombo(keyCode: 40, modifiers: defaultModifiers)
+        settings.setCombo(kept, for: .toggle)
+
+        try SettingsSnapshot.read(json(#"{"app": "RoundedCorners", "format": 1, "radius": 20, "shortcuts": \#(shortcuts)}"#)).apply(to: settings)
+
+        #expect(settings.combo(for: .toggle) == kept)
+        #expect(settings.radius == 20)
+    }
+
+    @Test func fileCanSwapTwoShortcuts() throws {
+        let settings = AppSettings(store: MemoryStore())
+        let toggle = AppShortcut.toggle.defaultCombo
+        let open = AppShortcut.settings.defaultCombo
+        let swapped = #"{"toggle": {"key": \#(open.keyCode), "modifiers": ["control", "option", "command"]}, "settings": {"key": \#(toggle.keyCode), "modifiers": ["control", "option", "command"]}}"#
+
+        try SettingsSnapshot.read(json(#"{"app": "RoundedCorners", "format": 1, "shortcuts": \#(swapped)}"#)).apply(to: settings)
+
+        #expect(settings.combo(for: .toggle) == open)
+        #expect(settings.combo(for: .settings) == toggle)
+    }
+
     @Test func pauseAndWelcomeStayOnThisMac() throws {
         let source = AppSettings(store: MemoryStore())
         source.pause(until: .now.addingTimeInterval(600))
