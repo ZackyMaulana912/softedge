@@ -27,7 +27,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         observeChanges { [weak self] in
             guard let self else { return }
             if self.settings.shortcutsEnabled {
-                self.hotKeys.register(AppShortcut.allCases) { [weak self] shortcut in
+                let combos = Dictionary(uniqueKeysWithValues: AppShortcut.allCases.map { ($0, self.settings.combo(for: $0)) })
+                self.hotKeys.register(combos) { [weak self] shortcut in
                     self?.handle(shortcut)
                 }
             } else {

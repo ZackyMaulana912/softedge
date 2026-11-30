@@ -13,7 +13,7 @@ struct SettingsView: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 16) {
             if !settings.hasSeenWelcome {
-                WelcomeCard(shortcutsEnabled: settings.shortcutsEnabled) {
+                WelcomeCard(toggleKeys: settings.shortcutsEnabled ? settings.combo(for: .toggle).symbols : nil) {
                     settings.hasSeenWelcome = true
                 }
             }
@@ -70,13 +70,14 @@ struct SettingsView: View {
             if settings.shortcutsEnabled {
                 VStack(alignment: .leading, spacing: 2) {
                     ForEach(AppShortcut.allCases, id: \.self) { shortcut in
+                        let combo = settings.combo(for: shortcut)
                         HStack(spacing: 6) {
-                            Text(shortcut.keys)
+                            Text(combo.symbols)
                                 .monospaced()
                             Text(shortcut.title)
                         }
                         .accessibilityElement(children: .ignore)
-                        .accessibilityLabel(Text(verbatim: "\(shortcut.spokenKeys): \(shortcut.title)"))
+                        .accessibilityLabel(Text(verbatim: "\(combo.spoken): \(shortcut.title)"))
                         .accessibilityAddTraits(.isStaticText)
                     }
                 }
@@ -88,7 +89,7 @@ struct SettingsView: View {
 
             if settings.hidesMenuBarIcon {
                 Text(settings.shortcutsEnabled
-                    ? "The icon goes away once this panel closes. Press \(AppShortcut.settings.keys), or open RoundedCorners again from Spotlight, to come back here."
+                    ? "The icon goes away once this panel closes. Press \(settings.combo(for: .settings).symbols), or open RoundedCorners again from Spotlight, to come back here."
                     : "The icon goes away once this panel closes. Open RoundedCorners again from Spotlight or Launchpad to come back here.")
                     .font(.caption)
                     .foregroundStyle(.secondary)

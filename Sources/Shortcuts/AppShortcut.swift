@@ -9,11 +9,7 @@ enum AppShortcut: UInt32, CaseIterable, Sendable {
     case radiusUp = 3
     case radiusDown = 4
 
-    static let modifiers = UInt32(controlKey | optionKey | cmdKey)
-
-    var keyCode: UInt32 {
-        defaultCombo.keyCode
-    }
+    static let defaultModifiers = UInt32(controlKey | optionKey | cmdKey)
 
     var defaultCombo: KeyCombo {
         let key: Int
@@ -23,7 +19,7 @@ enum AppShortcut: UInt32, CaseIterable, Sendable {
         case .radiusUp: key = kVK_ANSI_Equal
         case .radiusDown: key = kVK_ANSI_Minus
         }
-        return KeyCombo(keyCode: UInt32(key), modifiers: Self.modifiers)
+        return KeyCombo(keyCode: UInt32(key), modifiers: Self.defaultModifiers)
     }
 
     /// The name a changed shortcut is saved under.
@@ -39,25 +35,6 @@ enum AppShortcut: UInt32, CaseIterable, Sendable {
     init?(name: String) {
         guard let shortcut = Self.allCases.first(where: { $0.name == name }) else { return nil }
         self = shortcut
-    }
-
-    var keys: String {
-        switch self {
-        case .toggle: return "⌃⌥⌘R"
-        case .settings: return "⌃⌥⌘P"
-        case .radiusUp: return "⌃⌥⌘+"
-        case .radiusDown: return "⌃⌥⌘−"
-        }
-    }
-
-    /// The keys in words, since screen readers often skip the symbols.
-    var spokenKeys: String {
-        switch self {
-        case .toggle: return "Control Option Command R"
-        case .settings: return "Control Option Command P"
-        case .radiusUp: return "Control Option Command plus"
-        case .radiusDown: return "Control Option Command minus"
-        }
     }
 
     var title: String {

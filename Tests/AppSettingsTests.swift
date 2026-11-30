@@ -79,7 +79,7 @@ struct AppSettingsTests {
 
     @Test func changedShortcutSurvivesARestart() {
         withStore { store in
-            let combo = KeyCombo(keyCode: 5, modifiers: AppShortcut.modifiers)
+            let combo = KeyCombo(keyCode: 5, modifiers: AppShortcut.defaultModifiers)
             AppSettings(store: store).setCombo(combo, for: .toggle)
 
             let second = AppSettings(store: store)
@@ -90,7 +90,7 @@ struct AppSettingsTests {
 
     @Test func choosingTheDefaultAgainForgetsTheChange() {
         let settings = AppSettings(store: MemoryStore())
-        settings.setCombo(KeyCombo(keyCode: 5, modifiers: AppShortcut.modifiers), for: .toggle)
+        settings.setCombo(KeyCombo(keyCode: 5, modifiers: AppShortcut.defaultModifiers), for: .toggle)
         settings.setCombo(AppShortcut.toggle.defaultCombo, for: .toggle)
         #expect(settings.customShortcuts.isEmpty)
     }

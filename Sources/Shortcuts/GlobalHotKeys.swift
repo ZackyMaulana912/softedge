@@ -13,7 +13,7 @@ final class GlobalHotKeys {
     private var eventHandler: EventHandlerRef?
     private var hotKeys: [EventHotKeyRef] = []
 
-    func register(_ shortcuts: [AppShortcut], onPress: @escaping @MainActor (AppShortcut) -> Void) {
+    func register(_ shortcuts: [AppShortcut: KeyCombo], onPress: @escaping @MainActor (AppShortcut) -> Void) {
         unregister()
         Self.onPress = onPress
 
@@ -37,11 +37,11 @@ final class GlobalHotKeys {
             return noErr
         }, 1, &spec, nil, &eventHandler)
 
-        for shortcut in shortcuts {
+        for (shortcut, combo) in shortcuts {
             var ref: EventHotKeyRef?
             let status = RegisterEventHotKey(
-                shortcut.keyCode,
-                AppShortcut.modifiers,
+                combo.keyCode,
+                combo.modifiers,
                 EventHotKeyID(signature: hotKeySignature, id: shortcut.rawValue),
                 GetApplicationEventTarget(),
                 0,
@@ -50,7 +50,10 @@ final class GlobalHotKeys {
             if status == noErr, let ref {
                 hotKeys.append(ref)
             } else {
-                NSLog("RoundedCorners: shortcut %@ is taken by another app (%d)", shortcut.keys, status)
+                // Another app using the same keys does not cause this, macOS
+                // accepts the registration anyway. It mostly means the keys are
+                // registered twice in this app.
+                NSLog("RoundedCorners: macOS refused shortcut %@ (%d)", combo.symbols, status)
             }
         }
     }

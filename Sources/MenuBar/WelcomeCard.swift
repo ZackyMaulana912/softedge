@@ -2,7 +2,8 @@ import SwiftUI
 
 /// Short introduction shown at the top of the settings until it is dismissed.
 struct WelcomeCard: View {
-    let shortcutsEnabled: Bool
+    /// The on/off shortcut, or nil while shortcuts are off.
+    let toggleKeys: String?
     let onDismiss: () -> Void
 
     var body: some View {
@@ -14,8 +15,8 @@ struct WelcomeCard: View {
                 tip("rectangle.roundedbottom", "The bottom corners of your MacBook screen are now rounded.")
                 tip("slider.horizontal.3", "Set how round they are below, the screen follows right away.")
                 tip("cursorarrow.click.2", "Right-click the menu bar icon to turn them on or off.")
-                if shortcutsEnabled {
-                    tip("keyboard", "Or press \(AppShortcut.toggle.keys) from any app.")
+                if let toggleKeys {
+                    tip("keyboard", "Or press \(toggleKeys) from any app.")
                 }
             }
             .font(.caption)
