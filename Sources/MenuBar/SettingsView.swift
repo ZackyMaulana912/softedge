@@ -95,6 +95,8 @@ struct SettingsView: View {
                     .fixedSize(horizontal: false, vertical: true)
             }
 
+            LanguageRow()
+
             SettingsFileRow(settings: settings, reopen: onReopen)
         }
     }

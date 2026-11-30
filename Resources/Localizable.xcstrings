@@ -271,6 +271,16 @@
         }
       }
     },
+    "Language" : {
+      "localizations" : {
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bahasa"
+          }
+        }
+      }
+    },
     "Large" : {
       "localizations" : {
         "id" : {
@@ -471,6 +481,16 @@
         }
       }
     },
+    "Restart" : {
+      "localizations" : {
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Buka ulang"
+          }
+        }
+      }
+    },
     "Resume" : {
       "localizations" : {
         "id" : {
@@ -601,6 +621,16 @@
         }
       }
     },
+    "Same as system" : {
+      "localizations" : {
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ikuti sistem"
+          }
+        }
+      }
+    },
     "Save the RoundedCorners settings to use again or to take to another Mac." : {
       "localizations" : {
         "id" : {
@@ -667,6 +697,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Kecil"
+          }
+        }
+      }
+    },
+    "Takes effect after a restart." : {
+      "localizations" : {
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Berlaku setelah app dibuka ulang."
           }
         }
       }
