@@ -15,14 +15,32 @@ enum PauseSchedule {
         return today > now ? today : calendar.date(byAdding: .day, value: 1, to: today) ?? today
     }
 
-    /// "14.30" for later today, "besok 06.00" for another day.
-    static func label(for date: Date, now: Date = .now) -> String {
+    /// The language the app is showing, which can differ from the system's.
+    static var appLanguage: String {
+        Bundle.main.preferredLocalizations.first ?? "en"
+    }
+
+    /// "2:30 PM" or "14.30" for later today, "tomorrow 6:00 AM" or "besok 06.00" for another day.
+    static func label(
+        for date: Date,
+        now: Date = .now,
+        language: String = appLanguage,
+        locale: Locale = .autoupdatingCurrent
+    ) -> String {
+        let time = timeText(date, language: language, locale: locale)
+        return Calendar.current.isDate(date, inSameDayAs: now) ? time : String(localized: "tomorrow \(time)")
+    }
+
+    private static func timeText(_ date: Date, language: String, locale: Locale) -> String {
+        guard language == "id" else {
+            // The system format, so a 24-hour clock setting is respected.
+            return date.formatted(Date.FormatStyle(date: .omitted, time: .shortened, locale: locale))
+        }
         // Two digit hours, as Indonesian writes times: "06.00", not "6.00".
-        let time = date.formatted(
+        return date.formatted(
             Date.FormatStyle(locale: Locale(identifier: "id_ID"))
                 .hour(.twoDigits(amPM: .omitted))
                 .minute(.twoDigits)
         )
-        return Calendar.current.isDate(date, inSameDayAs: now) ? time : "besok \(time)"
     }
 }

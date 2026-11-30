@@ -26,13 +26,28 @@ struct PauseScheduleTests {
         #expect(PauseSchedule.nextMorning(from: date(hour: 6)) == date(day: 11, hour: 6))
     }
 
-    @Test func labelForLaterToday() {
-        let label = PauseSchedule.label(for: date(hour: 14, minute: 30), now: date(hour: 9))
+    @Test func indonesianLabelForLaterToday() {
+        let label = PauseSchedule.label(for: date(hour: 14, minute: 30), now: date(hour: 9), language: "id")
         #expect(label == "14.30")
     }
 
+    @Test func indonesianLabelKeepsTwoDigitHours() {
+        let label = PauseSchedule.label(for: date(hour: 6), now: date(hour: 2), language: "id")
+        #expect(label == "06.00")
+    }
+
+    @Test func englishLabelFollowsTheLocale() {
+        let later = date(hour: 14, minute: 30)
+        let american = PauseSchedule.label(for: later, now: date(hour: 9), language: "en", locale: Locale(identifier: "en_US"))
+        let british = PauseSchedule.label(for: later, now: date(hour: 9), language: "en", locale: Locale(identifier: "en_GB"))
+        // The space before PM differs between macOS versions, so only the parts are checked.
+        #expect(american.hasPrefix("2:30") && american.hasSuffix("PM"))
+        #expect(british == "14:30")
+    }
+
+    /// The test bundle has no translations, so "tomorrow" stays in English here.
     @Test func labelForTomorrow() {
-        let label = PauseSchedule.label(for: date(day: 11, hour: 6), now: date(hour: 23))
-        #expect(label == "besok 06.00")
+        let label = PauseSchedule.label(for: date(day: 11, hour: 6), now: date(hour: 23), language: "id")
+        #expect(label == "tomorrow 06.00")
     }
 }

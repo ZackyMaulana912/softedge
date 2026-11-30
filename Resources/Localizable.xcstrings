@@ -831,6 +831,16 @@
         }
       }
     },
+    "tomorrow %@" : {
+      "localizations" : {
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "besok %@"
+          }
+        }
+      }
+    },
     "turn the corners on or off" : {
       "localizations" : {
         "id" : {
