@@ -1,5 +1,6 @@
 #!/bin/bash
-# Runs the automated tests. They never launch the app or touch its settings.
+# Runs the automated tests, then checks the translations.
+# Neither launches the app or touches its settings.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
@@ -23,3 +24,5 @@ else
     echo "Tes gagal. Log lengkap: $LOG" >&2
     exit 1
 fi
+
+scripts/check-translations.sh

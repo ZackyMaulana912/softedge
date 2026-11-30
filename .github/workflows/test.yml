@@ -37,5 +37,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: test-log
-          path: build/test.log
+          path: |
+            build/test.log
+            build/translations.log
           retention-days: 7

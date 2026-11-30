@@ -25,7 +25,7 @@ Project Xcode dibuat dari `project.yml` dan tidak disimpan di repo. Jalankan `xc
 scripts/test.sh
 ```
 
-Tes tidak membuka app dan tidak menyentuh pengaturanmu, jadi aman dijalankan kapan saja. Tes yang sama juga dijalankan GitHub untuk setiap push dan pull request.
+Tes tidak membuka app dan tidak menyentuh pengaturanmu, jadi aman dijalankan kapan saja. Sesudah tes, skrip ini juga memeriksa bahwa semua teks app sudah punya terjemahan Indonesia dan tidak ada terjemahan yang tertinggal padahal teksnya sudah dihapus. Tes yang sama juga dijalankan GitHub untuk setiap push dan pull request.
 
 Tampilan sudut tidak bisa dites otomatis: cek langsung di layar MacBook.
 
@@ -36,7 +36,7 @@ Tampilan sudut tidak bisa dites otomatis: cek langsung di layar MacBook.
 - Komentar singkat, hanya untuk bagian yang tidak jelas dari kodenya.
 - Tanpa dependency pihak ketiga.
 - Tanpa emoji dan tanpa karakter em dash, baik di kode, komentar, maupun pesan commit.
-- Teks yang tampil di app memakai bahasa Indonesia.
+- Teks yang tampil di app ditulis dalam bahasa Inggris di kode, lalu terjemahan Indonesianya ditambahkan di `Resources/Localizable.xcstrings`. Teks di dalam `Text`, `Button`, dan sejenisnya dikenali otomatis. Teks yang disimpan dulu sebagai `String` dibungkus `String(localized:)`.
 
 ## Pesan commit
 
