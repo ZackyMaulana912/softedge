@@ -61,6 +61,8 @@ targets:
       - Sources/Settings/RadiusPreset.swift
       - Sources/Settings/SettingsStore.swift
       - Sources/Settings/SettingsSnapshot.swift
+      - Sources/Shortcuts/KeyCombo.swift
+      - Sources/Shortcuts/KeyNames.swift
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.zackymaulana.roundedcorners.tests
