@@ -98,6 +98,10 @@ final class AppSettings {
         customShortcuts[shortcut] = combo == shortcut.defaultCombo ? nil : combo
     }
 
+    func resetShortcuts() {
+        customShortcuts = [:]
+    }
+
     func pause(until date: Date) {
         isEnabled = true
         pausedUntil = date

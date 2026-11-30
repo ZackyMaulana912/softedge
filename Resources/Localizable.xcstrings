@@ -531,6 +531,16 @@
         }
       }
     },
+    "Restore default shortcuts" : {
+      "localizations" : {
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kembalikan shortcut bawaan"
+          }
+        }
+      }
+    },
     "Resume" : {
       "localizations" : {
         "id" : {

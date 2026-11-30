@@ -19,6 +19,13 @@ struct ShortcutList: View {
                     .foregroundStyle(.secondary)
                     .fixedSize(horizontal: false, vertical: true)
             }
+            if !settings.customShortcuts.isEmpty {
+                Button("Restore default shortcuts") {
+                    status.recording = nil
+                    settings.resetShortcuts()
+                }
+                .buttonStyle(.link)
+            }
         }
         .font(.caption)
         .onChange(of: status.recording) { _, recording in

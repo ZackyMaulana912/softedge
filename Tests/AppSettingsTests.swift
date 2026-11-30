@@ -95,6 +95,18 @@ struct AppSettingsTests {
         #expect(settings.customShortcuts.isEmpty)
     }
 
+    @Test func resetBringsBackEveryDefault() {
+        withStore { store in
+            let settings = AppSettings(store: store)
+            settings.setCombo(KeyCombo(keyCode: 5, modifiers: AppShortcut.defaultModifiers), for: .toggle)
+            settings.setCombo(KeyCombo(keyCode: 6, modifiers: AppShortcut.defaultModifiers), for: .radiusUp)
+            settings.resetShortcuts()
+
+            #expect(AppSettings(store: store).customShortcuts.isEmpty)
+            #expect(store.values["shortcuts"] == nil)
+        }
+    }
+
     @Test(arguments: [
         Data("rusak".utf8),
         Data(#"{"toggle": {"key": 5, "modifiers": ["hyper"]}}"#.utf8),
