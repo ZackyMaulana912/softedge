@@ -14,6 +14,11 @@ struct ShortcutList: View {
             ForEach(AppShortcut.allCases, id: \.self) { shortcut in
                 row(shortcut)
             }
+            if let problem = status.problem {
+                Label(problem.message, systemImage: "exclamationmark.triangle")
+                    .foregroundStyle(.secondary)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
         }
         .font(.caption)
         .onChange(of: status.recording) { _, recording in
@@ -82,7 +87,14 @@ struct ShortcutList: View {
             status.recording = nil
             return true
         }
-        settings.setCombo(KeyCombo(keyCode: UInt32(event.keyCode), modifierFlags: flags), for: shortcut)
+        let combo = KeyCombo(keyCode: UInt32(event.keyCode), modifierFlags: flags)
+        if let problem = ShortcutProblem.check(combo, for: shortcut, in: settings) {
+            // Recording goes on, so the next try needs no extra click.
+            status.problem = problem
+            NSSound.beep()
+            return true
+        }
+        settings.setCombo(combo, for: shortcut)
         status.recording = nil
         return true
     }

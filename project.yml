@@ -65,6 +65,7 @@ targets:
       - Sources/Shortcuts/KeyNames.swift
       - Sources/Shortcuts/AppShortcut.swift
       - Sources/Settings/ShortcutMap.swift
+      - Sources/Shortcuts/ShortcutProblem.swift
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.zackymaulana.roundedcorners.tests

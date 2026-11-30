@@ -28,7 +28,7 @@ enum KeyNames {
         kVK_DownArrow: Name(symbol: "↓", spoken: "Down Arrow"),
     ]
 
-    static let functionKeys: [Int: Int] = [
+    nonisolated static let functionKeys: [Int: Int] = [
         kVK_F1: 1, kVK_F2: 2, kVK_F3: 3, kVK_F4: 4, kVK_F5: 5, kVK_F6: 6, kVK_F7: 7,
         kVK_F8: 8, kVK_F9: 9, kVK_F10: 10, kVK_F11: 11, kVK_F12: 12, kVK_F13: 13,
         kVK_F14: 14, kVK_F15: 15, kVK_F16: 16, kVK_F17: 17, kVK_F18: 18, kVK_F19: 19, kVK_F20: 20,
@@ -41,7 +41,7 @@ enum KeyNames {
         "\\": "backslash", "`": "grave accent",
     ]
 
-    static func isFunctionKey(_ keyCode: UInt32) -> Bool {
+    nonisolated static func isFunctionKey(_ keyCode: UInt32) -> Bool {
         functionKeys[Int(keyCode)] != nil
     }
 

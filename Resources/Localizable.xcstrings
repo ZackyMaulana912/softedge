@@ -21,6 +21,16 @@
         }
       }
     },
+    "Already used to %@." : {
+      "localizations" : {
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sudah dipakai untuk %@."
+          }
+        }
+      }
+    },
     "Ask GitHub whether a newer version is out" : {
       "localizations" : {
         "id" : {
@@ -267,6 +277,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Impor..."
+          }
+        }
+      }
+    },
+    "Include Control or Option, so it does not take over a shortcut other apps use." : {
+      "localizations" : {
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pakai Control atau Option juga, supaya tidak merebut shortcut yang dipakai app lain."
           }
         }
       }
