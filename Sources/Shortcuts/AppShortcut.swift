@@ -1,9 +1,9 @@
 import Carbon.HIToolbox
 import Foundation
 
-/// System wide shortcuts. All use Control + Option + Command, a combination
-/// few other apps claim.
-enum AppShortcut: UInt32, CaseIterable {
+/// System wide shortcuts. The defaults all use Control + Option + Command,
+/// a combination few other apps claim, and each can be changed in the settings.
+enum AppShortcut: UInt32, CaseIterable, Sendable {
     case toggle = 1
     case settings = 2
     case radiusUp = 3
@@ -12,12 +12,33 @@ enum AppShortcut: UInt32, CaseIterable {
     static let modifiers = UInt32(controlKey | optionKey | cmdKey)
 
     var keyCode: UInt32 {
+        defaultCombo.keyCode
+    }
+
+    var defaultCombo: KeyCombo {
+        let key: Int
         switch self {
-        case .toggle: return UInt32(kVK_ANSI_R)
-        case .settings: return UInt32(kVK_ANSI_P)
-        case .radiusUp: return UInt32(kVK_ANSI_Equal)
-        case .radiusDown: return UInt32(kVK_ANSI_Minus)
+        case .toggle: key = kVK_ANSI_R
+        case .settings: key = kVK_ANSI_P
+        case .radiusUp: key = kVK_ANSI_Equal
+        case .radiusDown: key = kVK_ANSI_Minus
         }
+        return KeyCombo(keyCode: UInt32(key), modifiers: Self.modifiers)
+    }
+
+    /// The name a changed shortcut is saved under.
+    var name: String {
+        switch self {
+        case .toggle: return "toggle"
+        case .settings: return "settings"
+        case .radiusUp: return "radiusUp"
+        case .radiusDown: return "radiusDown"
+        }
+    }
+
+    init?(name: String) {
+        guard let shortcut = Self.allCases.first(where: { $0.name == name }) else { return nil }
+        self = shortcut
     }
 
     var keys: String {

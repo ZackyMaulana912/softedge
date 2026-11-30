@@ -63,6 +63,8 @@ targets:
       - Sources/Settings/SettingsSnapshot.swift
       - Sources/Shortcuts/KeyCombo.swift
       - Sources/Shortcuts/KeyNames.swift
+      - Sources/Shortcuts/AppShortcut.swift
+      - Sources/Settings/ShortcutMap.swift
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.zackymaulana.roundedcorners.tests

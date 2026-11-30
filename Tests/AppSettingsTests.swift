@@ -70,6 +70,51 @@ struct AppSettingsTests {
         }
     }
 
+    @Test func shortcutsStartAtTheirDefaults() {
+        let settings = AppSettings(store: MemoryStore())
+        for shortcut in AppShortcut.allCases {
+            #expect(settings.combo(for: shortcut) == shortcut.defaultCombo)
+        }
+    }
+
+    @Test func changedShortcutSurvivesARestart() {
+        withStore { store in
+            let combo = KeyCombo(keyCode: 5, modifiers: AppShortcut.modifiers)
+            AppSettings(store: store).setCombo(combo, for: .toggle)
+
+            let second = AppSettings(store: store)
+            #expect(second.combo(for: .toggle) == combo)
+            #expect(second.combo(for: .settings) == AppShortcut.settings.defaultCombo)
+        }
+    }
+
+    @Test func choosingTheDefaultAgainForgetsTheChange() {
+        let settings = AppSettings(store: MemoryStore())
+        settings.setCombo(KeyCombo(keyCode: 5, modifiers: AppShortcut.modifiers), for: .toggle)
+        settings.setCombo(AppShortcut.toggle.defaultCombo, for: .toggle)
+        #expect(settings.customShortcuts.isEmpty)
+    }
+
+    @Test(arguments: [
+        Data("rusak".utf8),
+        Data(#"{"toggle": {"key": 5, "modifiers": ["hyper"]}}"#.utf8),
+    ])
+    func unreadableShortcutsFallBackToDefaults(data: Data) {
+        withStore { store in
+            store.values["shortcuts"] = data
+            #expect(AppSettings(store: store).customShortcuts.isEmpty)
+        }
+    }
+
+    @Test func unknownShortcutNameIsSkipped() {
+        withStore { store in
+            store.values["shortcuts"] = Data(#"{"zoom": {"key": 5, "modifiers": ["control"]}, "settings": {"key": 5, "modifiers": ["option"]}}"#.utf8)
+            let settings = AppSettings(store: store)
+            #expect(settings.customShortcuts.count == 1)
+            #expect(settings.combo(for: .settings).keyCode == 5)
+        }
+    }
+
     @Test func pausingTurnsTheEffectOn() {
         withStore { store in
             let settings = AppSettings(store: store)

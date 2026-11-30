@@ -21,6 +21,7 @@ final class AppSettings {
         static let corners = "corners"
         static let autoClosesPopover = "autoClosesPopover"
         static let hasSeenWelcome = "hasSeenWelcome"
+        static let shortcuts = "shortcuts"
     }
 
     var isEnabled: Bool {
@@ -59,6 +60,11 @@ final class AppSettings {
         didSet { store.set(shortcutsEnabled, forKey: Key.shortcutsEnabled) }
     }
 
+    /// Only the shortcuts the user changed, the others keep their default.
+    var customShortcuts: [AppShortcut: KeyCombo] {
+        didSet { store.set(ShortcutMap.data(customShortcuts), forKey: Key.shortcuts) }
+    }
+
     /// False until the welcome card in the settings has been dismissed once.
     var hasSeenWelcome: Bool {
         didSet { store.set(hasSeenWelcome, forKey: Key.hasSeenWelcome) }
@@ -75,11 +81,21 @@ final class AppSettings {
         autoClosesPopover = store.object(forKey: Key.autoClosesPopover) as? Bool ?? true
         hasSeenWelcome = store.object(forKey: Key.hasSeenWelcome) as? Bool ?? false
         corners = (store.object(forKey: Key.corners) as? String).flatMap(CornerSelection.init(rawValue:)) ?? .both
+        customShortcuts = ShortcutMap.map(from: store.object(forKey: Key.shortcuts) as? Data)
         if let date = store.object(forKey: Key.pausedUntil) as? Date, date > .now {
             pausedUntil = date
         } else {
             pausedUntil = nil
         }
+    }
+
+    func combo(for shortcut: AppShortcut) -> KeyCombo {
+        customShortcuts[shortcut] ?? shortcut.defaultCombo
+    }
+
+    /// Choosing the default again forgets the change.
+    func setCombo(_ combo: KeyCombo, for shortcut: AppShortcut) {
+        customShortcuts[shortcut] = combo == shortcut.defaultCombo ? nil : combo
     }
 
     func pause(until date: Date) {
