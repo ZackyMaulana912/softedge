@@ -81,6 +81,16 @@
         }
       }
     },
+    "Click to change" : {
+      "localizations" : {
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Klik untuk mengganti"
+          }
+        }
+      }
+    },
     "Close the panel when the pointer moves away" : {
       "localizations" : {
         "id" : {
@@ -461,6 +471,16 @@
         }
       }
     },
+    "Press Escape to cancel" : {
+      "localizations" : {
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tekan Escape untuk batal"
+          }
+        }
+      }
+    },
     "Quit" : {
       "localizations" : {
         "id" : {
@@ -787,6 +807,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Coba lagi"
+          }
+        }
+      }
+    },
+    "Type a shortcut" : {
+      "localizations" : {
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tekan shortcut baru"
           }
         }
       }

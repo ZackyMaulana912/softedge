@@ -9,6 +9,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     private let hotKeys = GlobalHotKeys()
     private let pauseTimer: PauseTimer
     private let hud: HUDWindow
+    private let shortcutStatus = ShortcutStatus()
 
     override init() {
         settings = AppSettings()
@@ -16,7 +17,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         hud = HUDWindow()
         pauseTimer = PauseTimer(settings: settings)
         overlay = OverlayController(settings: settings, status: status)
-        statusItem = StatusItemController(settings: settings, status: status, hud: hud)
+        statusItem = StatusItemController(settings: settings, status: status, shortcutStatus: shortcutStatus, hud: hud)
         super.init()
     }
 
@@ -26,7 +27,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         pauseTimer.start()
         observeChanges { [weak self] in
             guard let self else { return }
-            if self.settings.shortcutsEnabled {
+            if self.settings.shortcutsEnabled && self.shortcutStatus.recording == nil {
                 let combos = Dictionary(uniqueKeysWithValues: AppShortcut.allCases.map { ($0, self.settings.combo(for: $0)) })
                 self.hotKeys.register(combos) { [weak self] shortcut in
                     self?.handle(shortcut)

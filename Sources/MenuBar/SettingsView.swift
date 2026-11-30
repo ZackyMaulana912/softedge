@@ -3,6 +3,7 @@ import SwiftUI
 struct SettingsView: View {
     @Bindable var settings: AppSettings
     let status: OverlayStatus
+    let shortcutStatus: ShortcutStatus
     let onQuit: () -> Void
     let onReopen: () -> Void
 
@@ -68,21 +69,7 @@ struct SettingsView: View {
             SwitchRow("Keyboard shortcuts", isOn: $settings.shortcutsEnabled)
 
             if settings.shortcutsEnabled {
-                VStack(alignment: .leading, spacing: 2) {
-                    ForEach(AppShortcut.allCases, id: \.self) { shortcut in
-                        let combo = settings.combo(for: shortcut)
-                        HStack(spacing: 6) {
-                            Text(combo.symbols)
-                                .monospaced()
-                            Text(shortcut.title)
-                        }
-                        .accessibilityElement(children: .ignore)
-                        .accessibilityLabel(Text(verbatim: "\(combo.spoken): \(shortcut.title)"))
-                        .accessibilityAddTraits(.isStaticText)
-                    }
-                }
-                .font(.caption)
-                .foregroundStyle(.secondary)
+                ShortcutList(settings: settings, status: shortcutStatus)
             }
 
             SwitchRow("Hide menu bar icon", isOn: $settings.hidesMenuBarIcon)

@@ -33,6 +33,11 @@ struct KeyComboTests {
         #expect(!KeyNames.isFunctionKey(UInt32(kVK_ANSI_F)))
     }
 
+    @Test func keyPressKeepsOnlyTheFourModifiers() {
+        let combo = KeyCombo(keyCode: 15, modifierFlags: [.control, .option, .command, .capsLock, .function])
+        #expect(combo == KeyCombo(keyCode: 15, modifiers: controlOptionCommand))
+    }
+
     @Test func savedWithModifierNames() throws {
         let combo = KeyCombo(keyCode: 15, modifiers: controlOptionCommand)
         let encoder = JSONEncoder()

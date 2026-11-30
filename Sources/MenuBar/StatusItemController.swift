@@ -5,14 +5,16 @@ import SwiftUI
 final class StatusItemController: NSObject, NSPopoverDelegate {
     private let settings: AppSettings
     private let status: OverlayStatus
+    private let shortcutStatus: ShortcutStatus
     private let hud: HUDWindow
     private var statusItem: NSStatusItem?
     private let popover = NSPopover()
     private let autoClose = PopoverAutoClose()
 
-    init(settings: AppSettings, status: OverlayStatus, hud: HUDWindow) {
+    init(settings: AppSettings, status: OverlayStatus, shortcutStatus: ShortcutStatus, hud: HUDWindow) {
         self.settings = settings
         self.status = status
+        self.shortcutStatus = shortcutStatus
         self.hud = hud
         super.init()
     }
@@ -27,6 +29,7 @@ final class StatusItemController: NSObject, NSPopoverDelegate {
         let view = SettingsView(
             settings: settings,
             status: status,
+            shortcutStatus: shortcutStatus,
             onQuit: { NSApp.terminate(nil) },
             onReopen: { [weak self] in self?.showSettings() }
         )
@@ -100,6 +103,7 @@ final class StatusItemController: NSObject, NSPopoverDelegate {
 
     func popoverDidClose(_ notification: Notification) {
         autoClose.stop()
+        shortcutStatus.recording = nil
         updateVisibility()
     }
 

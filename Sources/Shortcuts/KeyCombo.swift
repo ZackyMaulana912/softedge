@@ -1,5 +1,5 @@
+import AppKit
 import Carbon.HIToolbox
-import Foundation
 
 /// A key together with its modifier keys, in the form Carbon hot keys take.
 struct KeyCombo: Hashable, Sendable {
@@ -20,6 +20,21 @@ struct KeyCombo: Hashable, Sendable {
         Modifier(flag: UInt32(shiftKey), symbol: "⇧", name: "shift"),
         Modifier(flag: UInt32(cmdKey), symbol: "⌘", name: "command"),
     ]
+
+    init(keyCode: UInt32, modifiers: UInt32) {
+        self.keyCode = keyCode
+        self.modifiers = modifiers
+    }
+
+    /// From a key press. Caps Lock, Fn and the like are left out.
+    init(keyCode: UInt32, modifierFlags flags: NSEvent.ModifierFlags) {
+        var modifiers: UInt32 = 0
+        if flags.contains(.control) { modifiers |= UInt32(controlKey) }
+        if flags.contains(.option) { modifiers |= UInt32(optionKey) }
+        if flags.contains(.shift) { modifiers |= UInt32(shiftKey) }
+        if flags.contains(.command) { modifiers |= UInt32(cmdKey) }
+        self.init(keyCode: keyCode, modifiers: modifiers)
+    }
 
     private var presentModifiers: [Modifier] {
         Self.modifierOrder.filter { modifiers & $0.flag != 0 }
