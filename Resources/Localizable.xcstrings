@@ -581,6 +581,16 @@
         }
       }
     },
+    "Round the top corners too" : {
+      "localizations" : {
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lengkungkan sudut atas juga"
+          }
+        }
+      }
+    },
     "Rounded Corners" : {
       "localizations" : {
         "id" : {

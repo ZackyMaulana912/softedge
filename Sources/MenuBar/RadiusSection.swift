@@ -4,6 +4,8 @@ import SwiftUI
 /// Which corners to cover, plus the radius slider with its value and one-click sizes.
 struct RadiusSection: View {
     @Bindable var settings: AppSettings
+    /// Only screens without a notch have square top corners to round.
+    let offersTopCorners: Bool
 
     var body: some View {
         VStack(alignment: .leading, spacing: 6) {
@@ -21,7 +23,12 @@ struct RadiusSection: View {
                 .controlSize(.small)
                 .frame(width: 190)
             }
-            .padding(.bottom, 6)
+            .padding(.bottom, offersTopCorners ? 0 : 6)
+
+            if offersTopCorners {
+                SwitchRow("Round the top corners too", isOn: $settings.roundsTopCorners)
+                    .padding(.bottom, 6)
+            }
 
             HStack {
                 Text("Corner radius")

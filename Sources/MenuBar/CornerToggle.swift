@@ -5,7 +5,7 @@ import SwiftUI
 struct CornerToggle: View {
     @Binding var isOn: Bool
     let radius: Double
-    var corners: CornerSelection = .both
+    var positions: Set<CornerPosition> = CornerSelection.both.positions
     /// Replaces "On" / "Off", for example while paused.
     var subtitle: String?
 
@@ -20,7 +20,7 @@ struct CornerToggle: View {
             }
         } label: {
             HStack(spacing: 12) {
-                ScreenGlyph(isOn: isOn, radius: radius, corners: corners)
+                ScreenGlyph(isOn: isOn, radius: radius, positions: positions)
                     .frame(width: 60, height: 42)
 
                 VStack(alignment: .leading, spacing: 2) {
@@ -58,9 +58,11 @@ struct CornerToggle: View {
 private struct ScreenGlyph: View {
     let isOn: Bool
     let radius: Double
-    let corners: CornerSelection
+    let positions: Set<CornerPosition>
 
     private static let squareRadius: CGFloat = 1.5
+    /// A laptop screen drawn with slightly soft top corners, as most look.
+    private static let plainTopRadius: CGFloat = 3
 
     /// Maps the real radius range onto what fits in the small glyph.
     private var glyphRadius: CGFloat {
@@ -72,10 +74,10 @@ private struct ScreenGlyph: View {
 
     var body: some View {
         let screen = UnevenRoundedRectangle(
-            topLeadingRadius: 3,
-            bottomLeadingRadius: corners.positions.contains(.bottomLeft) ? glyphRadius : Self.squareRadius,
-            bottomTrailingRadius: corners.positions.contains(.bottomRight) ? glyphRadius : Self.squareRadius,
-            topTrailingRadius: 3,
+            topLeadingRadius: radius(for: .topLeft, otherwise: Self.plainTopRadius),
+            bottomLeadingRadius: radius(for: .bottomLeft, otherwise: Self.squareRadius),
+            bottomTrailingRadius: radius(for: .bottomRight, otherwise: Self.squareRadius),
+            topTrailingRadius: radius(for: .topRight, otherwise: Self.plainTopRadius),
             style: .continuous
         )
 
@@ -94,6 +96,10 @@ private struct ScreenGlyph: View {
                 .fill(Color.secondary.opacity(0.6))
                 .frame(height: 3)
         }
+    }
+
+    private func radius(for position: CornerPosition, otherwise plain: CGFloat) -> CGFloat {
+        isOn && positions.contains(position) ? glyphRadius : plain
     }
 }
 

@@ -21,7 +21,7 @@ struct SettingsView: View {
             CornerToggle(
                 isOn: cornersBinding,
                 radius: settings.radius,
-                corners: settings.corners,
+                positions: settings.cornerPositions(screenHasNotch: status.hasNotch),
                 subtitle: settings.pausedUntil == nil ? nil : String(localized: "Paused")
             )
             if settings.isEnabled {
@@ -36,7 +36,7 @@ struct SettingsView: View {
                 .foregroundStyle(.secondary)
                 .fixedSize(horizontal: false, vertical: true)
             }
-            RadiusSection(settings: settings)
+            RadiusSection(settings: settings, offersTopCorners: !status.hasNotch)
             Divider()
             optionsSection
             Divider()
