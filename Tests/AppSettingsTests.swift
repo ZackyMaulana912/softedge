@@ -70,6 +70,25 @@ struct AppSettingsTests {
         }
     }
 
+    @Test func topCornersAreOffUntilChosen() {
+        withStore { store in
+            let settings = AppSettings(store: store)
+            #expect(!settings.roundsTopCorners)
+            #expect(settings.cornerPositions(screenHasNotch: false) == [.bottomLeft, .bottomRight])
+
+            settings.roundsTopCorners = true
+            #expect(AppSettings(store: store).roundsTopCorners)
+        }
+    }
+
+    @Test func topCornersOnlyWithoutANotch() {
+        let settings = AppSettings(store: MemoryStore())
+        settings.roundsTopCorners = true
+        settings.corners = .left
+        #expect(settings.cornerPositions(screenHasNotch: false) == [.bottomLeft, .topLeft])
+        #expect(settings.cornerPositions(screenHasNotch: true) == [.bottomLeft])
+    }
+
     @Test func shortcutsStartAtTheirDefaults() {
         let settings = AppSettings(store: MemoryStore())
         for shortcut in AppShortcut.allCases {

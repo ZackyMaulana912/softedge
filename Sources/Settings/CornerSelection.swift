@@ -1,6 +1,7 @@
 import Foundation
 
-/// Which bottom corners get the black overlay.
+/// Which corners get the black overlay: left, right, or both, at the bottom
+/// and, when chosen on a screen without a notch, at the top as well.
 enum CornerSelection: String, CaseIterable, Identifiable, Sendable {
     case both
     case left
@@ -17,10 +18,16 @@ enum CornerSelection: String, CaseIterable, Identifiable, Sendable {
     }
 
     var positions: Set<CornerPosition> {
+        positions(includingTop: false)
+    }
+
+    func positions(includingTop: Bool) -> Set<CornerPosition> {
+        let sides: Set<CornerPosition>
         switch self {
-        case .both: return [.bottomLeft, .bottomRight]
-        case .left: return [.bottomLeft]
-        case .right: return [.bottomRight]
+        case .both: sides = [.bottomLeft, .bottomRight, .topLeft, .topRight]
+        case .left: sides = [.bottomLeft, .topLeft]
+        case .right: sides = [.bottomRight, .topRight]
         }
+        return includingTop ? sides : sides.filter(\.isBottom)
     }
 }

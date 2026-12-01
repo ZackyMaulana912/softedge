@@ -78,4 +78,10 @@ struct CornerShapeTests {
         #expect(CornerSelection.left.positions == [.bottomLeft])
         #expect(CornerSelection.right.positions == [.bottomRight])
     }
+
+    @Test func topCornersFollowTheSameSides() {
+        #expect(CornerSelection.both.positions(includingTop: true) == [.bottomLeft, .bottomRight, .topLeft, .topRight])
+        #expect(CornerSelection.left.positions(includingTop: true) == [.bottomLeft, .topLeft])
+        #expect(CornerSelection.right.positions(includingTop: true) == [.bottomRight, .topRight])
+    }
 }

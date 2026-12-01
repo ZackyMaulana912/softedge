@@ -22,6 +22,7 @@ final class AppSettings {
         static let autoClosesPopover = "autoClosesPopover"
         static let hasSeenWelcome = "hasSeenWelcome"
         static let shortcuts = "shortcuts"
+        static let roundsTopCorners = "roundsTopCorners"
     }
 
     var isEnabled: Bool {
@@ -49,6 +50,12 @@ final class AppSettings {
 
     var corners: CornerSelection {
         didSet { store.set(corners.rawValue, forKey: Key.corners) }
+    }
+
+    /// Also round the top corners. Only used on a screen without a notch,
+    /// whose top corners are square.
+    var roundsTopCorners: Bool {
+        didSet { store.set(roundsTopCorners, forKey: Key.roundsTopCorners) }
     }
 
     /// Close the settings popover once the pointer stays away for a moment.
@@ -82,11 +89,17 @@ final class AppSettings {
         hasSeenWelcome = store.object(forKey: Key.hasSeenWelcome) as? Bool ?? false
         corners = (store.object(forKey: Key.corners) as? String).flatMap(CornerSelection.init(rawValue:)) ?? .both
         customShortcuts = ShortcutMap.map(from: store.object(forKey: Key.shortcuts) as? Data)
+        roundsTopCorners = store.object(forKey: Key.roundsTopCorners) as? Bool ?? false
         if let date = store.object(forKey: Key.pausedUntil) as? Date, date > .now {
             pausedUntil = date
         } else {
             pausedUntil = nil
         }
+    }
+
+    /// The corners to draw on a screen with or without a notch.
+    func cornerPositions(screenHasNotch: Bool) -> Set<CornerPosition> {
+        corners.positions(includingTop: roundsTopCorners && !screenHasNotch)
     }
 
     func combo(for shortcut: AppShortcut) -> KeyCombo {
