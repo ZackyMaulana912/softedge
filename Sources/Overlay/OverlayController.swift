@@ -53,6 +53,9 @@ final class OverlayController {
 
         let builtin = BuiltinScreen.find()
         status.hasBuiltinScreen = builtin != nil
+        if let builtin {
+            status.hasNotch = BuiltinScreen.hasNotch(builtin)
+        }
 
         guard enabled, let screen = builtin else {
             if enabled {
