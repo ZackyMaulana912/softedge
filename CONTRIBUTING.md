@@ -29,6 +29,14 @@ Tes tidak membuka app dan tidak menyentuh pengaturanmu, jadi aman dijalankan kap
 
 Tampilan sudut tidak bisa dites otomatis: cek langsung di layar MacBook.
 
+Pilihan sudut atas hanya muncul di MacBook tanpa notch, karena sudut atas layar ber-notch sudah melengkung dari pabrik. Untuk mencobanya di Mac ber-notch, nyalakan mode simulasi lalu buka ulang app:
+
+```bash
+defaults write com.zackymaulana.roundedcorners simulateNoNotch -bool YES
+```
+
+Matikan lagi dengan `defaults delete com.zackymaulana.roundedcorners simulateNoNotch`.
+
 ## Aturan kode
 
 - Swift 6 dengan pengecekan concurrency penuh. Kelas yang menyentuh tampilan ditandai `@MainActor`, dan pengecekannya jangan dimatikan hanya untuk membungkam error.
