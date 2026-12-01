@@ -12,6 +12,7 @@ struct SettingsSnapshotTests {
         source.isEnabled = false
         source.radius = 33
         source.corners = .right
+        source.roundsTopCorners = true
         source.shortcutsEnabled = false
         source.autoClosesPopover = false
         source.hidesMenuBarIcon = true
@@ -23,6 +24,7 @@ struct SettingsSnapshotTests {
         #expect(!target.isEnabled)
         #expect(target.radius == 33)
         #expect(target.corners == .right)
+        #expect(target.roundsTopCorners)
         #expect(!target.shortcutsEnabled)
         #expect(!target.autoClosesPopover)
         #expect(target.hidesMenuBarIcon)

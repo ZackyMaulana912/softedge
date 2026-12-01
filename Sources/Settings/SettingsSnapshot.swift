@@ -14,6 +14,7 @@ struct SettingsSnapshot: Codable, Equatable, Sendable {
     var isEnabled: Bool?
     var radius: Double?
     var corners: String?
+    var roundsTopCorners: Bool?
     var shortcutsEnabled: Bool?
     var autoClosesPopover: Bool?
     var hidesMenuBarIcon: Bool?
@@ -39,6 +40,7 @@ struct SettingsSnapshot: Codable, Equatable, Sendable {
         isEnabled = settings.isEnabled
         radius = settings.radius
         corners = settings.corners.rawValue
+        roundsTopCorners = settings.roundsTopCorners
         shortcutsEnabled = settings.shortcutsEnabled
         autoClosesPopover = settings.autoClosesPopover
         hidesMenuBarIcon = settings.hidesMenuBarIcon
@@ -73,6 +75,7 @@ struct SettingsSnapshot: Codable, Equatable, Sendable {
         if let corners, let selection = CornerSelection(rawValue: corners) {
             settings.corners = selection
         }
+        if let roundsTopCorners { settings.roundsTopCorners = roundsTopCorners }
         if let shortcutsEnabled { settings.shortcutsEnabled = shortcutsEnabled }
         if let autoClosesPopover { settings.autoClosesPopover = autoClosesPopover }
         if let hidesMenuBarIcon { settings.hidesMenuBarIcon = hidesMenuBarIcon }
