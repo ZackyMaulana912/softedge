@@ -4,6 +4,16 @@ import SwiftUI
 enum CornerPosition: CaseIterable {
     case bottomLeft
     case bottomRight
+    case topLeft
+    case topRight
+
+    var isLeft: Bool {
+        self == .bottomLeft || self == .topLeft
+    }
+
+    var isBottom: Bool {
+        self == .bottomLeft || self == .bottomRight
+    }
 }
 
 enum CornerPath {
@@ -14,8 +24,9 @@ enum CornerPath {
         // corners falls inside the window. The shape is symmetric, so the
         // y-down convention of SwiftUI paths does not matter here.
         let span = size * 4
-        let originX: CGFloat = position == .bottomLeft ? 0 : size - span
-        let rect = CGRect(x: originX, y: 0, width: span, height: span)
+        let originX: CGFloat = position.isLeft ? 0 : size - span
+        let originY: CGFloat = position.isBottom ? 0 : size - span
+        let rect = CGRect(x: originX, y: originY, width: span, height: span)
 
         switch style {
         case .continuous:

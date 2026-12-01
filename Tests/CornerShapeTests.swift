@@ -24,6 +24,21 @@ struct CornerShapeTests {
         #expect(visible(CGPoint(x: 0.5, y: size - 0.5), radius: 28, style: style, position: .bottomRight))
     }
 
+    @Test(arguments: [CornerStyle.continuous, .circular])
+    func topCornersAreBlackAtTheTop(style: CornerStyle) {
+        let size = style.extent(forRadius: 28)
+        let top = size - 0.5
+        #expect(!visible(CGPoint(x: 0.5, y: top), radius: 28, style: style, position: .topLeft))
+        #expect(visible(CGPoint(x: size - 0.5, y: 0.5), radius: 28, style: style, position: .topLeft))
+        #expect(!visible(CGPoint(x: top, y: top), radius: 28, style: style, position: .topRight))
+        #expect(visible(CGPoint(x: 0.5, y: 0.5), radius: 28, style: style, position: .topRight))
+    }
+
+    /// The bottom corner of a top window stays clear, or the menu bar would get a black stripe.
+    @Test func topCornerLeavesItsBottomClear() {
+        #expect(visible(CGPoint(x: 0.5, y: 0.5), radius: 28, style: .continuous, position: .topLeft))
+    }
+
     @Test func largerRadiusCoversMore() {
         let point = CGPoint(x: 4, y: 4)
         #expect(visible(point, radius: 8, style: .circular, position: .bottomLeft))
