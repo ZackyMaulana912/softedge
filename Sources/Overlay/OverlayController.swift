@@ -47,15 +47,17 @@ final class OverlayController {
 
     /// Reads every setting it depends on, so `observeChanges` reruns it on any change.
     private func update() {
-        let enabled = settings.showsCorners
-        let radius = CGFloat(settings.radius)
-        let positions = settings.corners.positions
-
         let builtin = BuiltinScreen.find()
         status.hasBuiltinScreen = builtin != nil
-        if let builtin {
-            status.hasNotch = BuiltinScreen.hasNotch(builtin)
+        // A local copy: reading the status here would make this rerun on its own write.
+        let hasNotch = builtin.map(BuiltinScreen.hasNotch) ?? status.hasNotch
+        if status.hasNotch != hasNotch {
+            status.hasNotch = hasNotch
         }
+
+        let enabled = settings.showsCorners
+        let radius = CGFloat(settings.radius)
+        let positions = settings.cornerPositions(screenHasNotch: hasNotch)
 
         guard enabled, let screen = builtin else {
             if enabled {
@@ -68,14 +70,8 @@ final class OverlayController {
 
         let style = CornerStyle.current
         let size = style.extent(forRadius: radius)
-        let frame = screen.frame
-
         for position in CornerPosition.allCases where positions.contains(position) {
-            let origin = NSPoint(
-                x: position == .bottomLeft ? frame.minX : frame.maxX - size,
-                y: frame.minY
-            )
-            let windowFrame = NSRect(origin: origin, size: NSSize(width: size, height: size))
+            let windowFrame = CornerFrame.frame(for: position, size: size, in: screen.frame)
             let window = windows[position] ?? makeWindow(position: position, frame: windowFrame, radius: radius, style: style)
 
             window.setFrame(windowFrame, display: false)

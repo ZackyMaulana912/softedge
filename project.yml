@@ -56,6 +56,7 @@ targets:
       - Sources/Settings/PauseSchedule.swift
       - Sources/Overlay/CornerPath.swift
       - Sources/Overlay/CornerStyle.swift
+      - Sources/Overlay/CornerFrame.swift
       - Sources/Settings/CornerSelection.swift
       - Sources/Settings/AppSettings.swift
       - Sources/Settings/RadiusPreset.swift
