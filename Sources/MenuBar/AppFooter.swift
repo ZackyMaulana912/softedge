@@ -3,9 +3,8 @@ import SwiftUI
 
 /// Bottom row of the settings: app version, the update check, and Quit.
 struct AppFooter: View {
+    let updates: UpdateChecker
     let onQuit: () -> Void
-
-    @State private var updates = UpdateChecker()
 
     private static let releasesURL = URL(string: "https://github.com/ZackyMaulana912/softedge/releases/latest")!
 

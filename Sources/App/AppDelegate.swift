@@ -10,6 +10,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     private let pauseTimer: PauseTimer
     private let hud: HUDWindow
     private let shortcutStatus = ShortcutStatus()
+    private let updates = UpdateChecker()
 
     override init() {
         settings = AppSettings()
@@ -17,7 +18,13 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         hud = HUDWindow()
         pauseTimer = PauseTimer(settings: settings)
         overlay = OverlayController(settings: settings, status: status)
-        statusItem = StatusItemController(settings: settings, status: status, shortcutStatus: shortcutStatus, hud: hud)
+        statusItem = StatusItemController(
+            settings: settings,
+            status: status,
+            shortcutStatus: shortcutStatus,
+            updates: updates,
+            hud: hud
+        )
         super.init()
     }
 

@@ -4,6 +4,7 @@ struct SettingsView: View {
     @Bindable var settings: AppSettings
     let status: OverlayStatus
     let shortcutStatus: ShortcutStatus
+    let updates: UpdateChecker
     let onQuit: () -> Void
     let onReopen: () -> Void
 
@@ -40,7 +41,7 @@ struct SettingsView: View {
             Divider()
             optionsSection
             Divider()
-            AppFooter(onQuit: onQuit)
+            AppFooter(updates: updates, onQuit: onQuit)
         }
         .padding(16)
         .frame(width: 300)

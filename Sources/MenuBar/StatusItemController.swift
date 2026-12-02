@@ -6,15 +6,23 @@ final class StatusItemController: NSObject, NSPopoverDelegate {
     private let settings: AppSettings
     private let status: OverlayStatus
     private let shortcutStatus: ShortcutStatus
+    private let updates: UpdateChecker
     private let hud: HUDWindow
     private var statusItem: NSStatusItem?
     private let popover = NSPopover()
     private let autoClose = PopoverAutoClose()
 
-    init(settings: AppSettings, status: OverlayStatus, shortcutStatus: ShortcutStatus, hud: HUDWindow) {
+    init(
+        settings: AppSettings,
+        status: OverlayStatus,
+        shortcutStatus: ShortcutStatus,
+        updates: UpdateChecker,
+        hud: HUDWindow
+    ) {
         self.settings = settings
         self.status = status
         self.shortcutStatus = shortcutStatus
+        self.updates = updates
         self.hud = hud
         super.init()
     }
@@ -30,6 +38,7 @@ final class StatusItemController: NSObject, NSPopoverDelegate {
             settings: settings,
             status: status,
             shortcutStatus: shortcutStatus,
+            updates: updates,
             onQuit: { NSApp.terminate(nil) },
             onReopen: { [weak self] in self?.showSettings() }
         )
