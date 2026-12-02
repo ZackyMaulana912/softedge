@@ -19,6 +19,7 @@ rm -rf "$EXPORT"
 
 xcodegen generate --quiet
 if ! xcodebuild -exportLocalizations -project RoundedCorners.xcodeproj \
+    -scheme RoundedCorners -derivedDataPath build/translations.noindex \
     -localizationPath "$EXPORT" -exportLanguage id > build/translations.log 2>&1; then
     tail -20 build/translations.log >&2
     echo "Teks app gagal dikumpulkan. Log lengkap: build/translations.log" >&2
