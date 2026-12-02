@@ -2,7 +2,7 @@ import Foundation
 import Observation
 
 /// Asks GitHub for the newest release and compares it with the running app.
-/// Runs only when the user asks for it, nothing is checked in the background.
+/// Runs when the user asks for it, and once a week when that option is on.
 @MainActor
 @Observable
 final class UpdateChecker {

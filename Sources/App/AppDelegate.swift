@@ -11,12 +11,14 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     private let hud: HUDWindow
     private let shortcutStatus = ShortcutStatus()
     private let updates = UpdateChecker()
+    private let weeklyUpdateCheck: WeeklyUpdateCheck
 
     override init() {
         settings = AppSettings()
         status = OverlayStatus()
         hud = HUDWindow()
         pauseTimer = PauseTimer(settings: settings)
+        weeklyUpdateCheck = WeeklyUpdateCheck(settings: settings, updates: updates)
         overlay = OverlayController(settings: settings, status: status)
         statusItem = StatusItemController(
             settings: settings,
@@ -32,6 +34,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         statusItem.install()
         overlay.start()
         pauseTimer.start()
+        weeklyUpdateCheck.start()
         observeChanges { [weak self] in
             guard let self else { return }
             if self.settings.shortcutsEnabled && self.shortcutStatus.recording == nil {
