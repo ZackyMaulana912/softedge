@@ -156,26 +156,36 @@ final class StatusItemController: NSObject, NSPopoverDelegate {
     private func updateIcon() {
         guard let button = statusItem?.button else { return }
         let name: String
-        let description: String
+        var description: String
+        var toolTip: String
 
         if let until = settings.pausedUntil {
             let time = PauseSchedule.label(for: until)
             name = "pause.rectangle"
             description = String(localized: "Rounded corners paused until \(time)")
-            button.toolTip = String(localized: "RoundedCorners: paused until \(time)\nRight-click to resume")
+            toolTip = String(localized: "RoundedCorners: paused until \(time)\nRight-click to resume")
         } else if settings.isEnabled {
             name = "rectangle.roundedbottom"
             description = String(localized: "Rounded corners on")
-            button.toolTip = String(localized: "RoundedCorners: on\nRight-click to turn off")
+            toolTip = String(localized: "RoundedCorners: on\nRight-click to turn off")
         } else {
             name = "rectangle"
             description = String(localized: "Rounded corners off")
-            button.toolTip = String(localized: "RoundedCorners: off\nRight-click to turn on")
+            toolTip = String(localized: "RoundedCorners: off\nRight-click to turn on")
         }
+
+        var newVersion: String?
+        if case .available(let version, _) = updates.state {
+            newVersion = version
+            let note = String(localized: "Version \(version) is available.")
+            description += ". " + note
+            toolTip += "\n" + note
+        }
+        button.toolTip = toolTip
 
         if let image = NSImage(systemSymbolName: name, accessibilityDescription: description) {
             image.isTemplate = true
-            button.image = image
+            button.image = newVersion == nil ? image : BadgedIcon.withDot(image, description: description)
             button.title = ""
         } else {
             button.image = nil

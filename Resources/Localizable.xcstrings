@@ -911,6 +911,16 @@
         }
       }
     },
+    "Version %@ is available." : {
+      "localizations" : {
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Versi %@ sudah tersedia."
+          }
+        }
+      }
+    },
     "Welcome to RoundedCorners" : {
       "localizations" : {
         "id" : {
