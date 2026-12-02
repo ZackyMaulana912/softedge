@@ -23,6 +23,8 @@ final class AppSettings {
         static let hasSeenWelcome = "hasSeenWelcome"
         static let shortcuts = "shortcuts"
         static let roundsTopCorners = "roundsTopCorners"
+        static let checksForUpdatesWeekly = "checksForUpdatesWeekly"
+        static let lastUpdateCheck = "lastUpdateCheck"
     }
 
     var isEnabled: Bool {
@@ -58,6 +60,17 @@ final class AppSettings {
         didSet { store.set(roundsTopCorners, forKey: Key.roundsTopCorners) }
     }
 
+    /// Ask GitHub for a newer version once a week. Off until chosen, since it
+    /// contacts the internet without being asked each time.
+    var checksForUpdatesWeekly: Bool {
+        didSet { store.set(checksForUpdatesWeekly, forKey: Key.checksForUpdatesWeekly) }
+    }
+
+    /// When the weekly check last got an answer from GitHub.
+    var lastUpdateCheck: Date? {
+        didSet { store.set(lastUpdateCheck, forKey: Key.lastUpdateCheck) }
+    }
+
     /// Close the settings popover once the pointer stays away for a moment.
     var autoClosesPopover: Bool {
         didSet { store.set(autoClosesPopover, forKey: Key.autoClosesPopover) }
@@ -90,6 +103,8 @@ final class AppSettings {
         corners = (store.object(forKey: Key.corners) as? String).flatMap(CornerSelection.init(rawValue:)) ?? .both
         customShortcuts = ShortcutMap.map(from: store.object(forKey: Key.shortcuts) as? Data)
         roundsTopCorners = store.object(forKey: Key.roundsTopCorners) as? Bool ?? false
+        checksForUpdatesWeekly = store.object(forKey: Key.checksForUpdatesWeekly) as? Bool ?? false
+        lastUpdateCheck = store.object(forKey: Key.lastUpdateCheck) as? Date
         if let date = store.object(forKey: Key.pausedUntil) as? Date, date > .now {
             pausedUntil = date
         } else {

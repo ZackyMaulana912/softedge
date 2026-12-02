@@ -70,6 +70,22 @@ struct AppSettingsTests {
         }
     }
 
+    @Test func weeklyUpdateCheckIsOffUntilChosen() {
+        withStore { store in
+            let settings = AppSettings(store: store)
+            #expect(!settings.checksForUpdatesWeekly)
+            #expect(settings.lastUpdateCheck == nil)
+
+            let checked = Date(timeIntervalSince1970: 1_800_000_000)
+            settings.checksForUpdatesWeekly = true
+            settings.lastUpdateCheck = checked
+
+            let second = AppSettings(store: store)
+            #expect(second.checksForUpdatesWeekly)
+            #expect(second.lastUpdateCheck == checked)
+        }
+    }
+
     @Test func topCornersAreOffUntilChosen() {
         withStore { store in
             let settings = AppSettings(store: store)
