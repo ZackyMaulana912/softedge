@@ -41,6 +41,16 @@
         }
       }
     },
+    "Asks GitHub once a week whether a newer version is out. A dot on the menu bar icon means there is one." : {
+      "localizations" : {
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tanya GitHub seminggu sekali apakah ada versi yang lebih baru. Titik di ikon menu bar berarti ada."
+          }
+        }
+      }
+    },
     "Both" : {
       "localizations" : {
         "id" : {
@@ -67,6 +77,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Cek pembaruan"
+          }
+        }
+      }
+    },
+    "Check for updates weekly" : {
+      "localizations" : {
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cek pembaruan tiap minggu"
           }
         }
       }

@@ -84,6 +84,9 @@ struct SettingsView: View {
                     .fixedSize(horizontal: false, vertical: true)
             }
 
+            SwitchRow("Check for updates weekly", isOn: $settings.checksForUpdatesWeekly)
+                .help("Asks GitHub once a week whether a newer version is out. A dot on the menu bar icon means there is one.")
+
             LanguageRow()
 
             SettingsFileRow(settings: settings, reopen: onReopen)
